@@ -285,6 +285,236 @@ La microarquitectura es la implementación física de una arquitectura de comput
     \item MIMD (Multiple Instruction Multiple Data): Procesadores multinúcleo y sistemas distribuidos, múltiples flujos de instrucciones y datos.
 \end{itemize}
 
+\section{Disponibilidad y Confiabilidad}
+
+\subsection{Confiabilidad}
+
+Probabilidad de que un sistema funcione en el instante t, dado que funcionaba en el instante inicial t0.
+
+\begin{formulabox}
+\textbf{Confiabilidad}
+\begin{equation}
+    \formula{R(t) = e^{-\lambda (t-t_0)}}
+    \label{eq:confiabilidad}
+\end{equation}
+
+Donde:
+\begin{itemize}
+    \item $R(t)$: Confiabilidad en el tiempo t
+    \item $\lambda$: Fallos por tiempo(FIT) = $\frac{1}{MTTF}$
+    \item $MTTF$: Tiempo medio hasta la falla (Mean Time To Failure)
+    \item $t_0$: Tiempo inicial
+\end{itemize}
+\end{formulabox}
+
+\subsubsection{Ejemplo de Confiabilidad}
+
+\begin{examplebox}
+\textbf{Ejemplo: Confiabilidad de un cluster de Raspberry Pi}
+
+\textbf{Problema:}
+Un cluster de Raspberry Pi 4 se utiliza para manejar los movimientos de un robot mecánico gigante para un desfile. Si el cluster está compuesto de 100 computadores, y cada computador tiene 1 falla cada 3 meses.
+
+¿Cuál es la probabilidad de que el sistema esté funcionando el día del desfile, dos días después de que fue ensamblado, si se considera una falla del sistema cuando al menos 5 de los computadores fallen?
+
+\textbf{Datos dados:}
+\begin{itemize}
+    \item Total de computadores: 100
+    \item MTTF por computador: 3 meses
+    \item Falla del sistema: cuando fallen $\geq$ 5 computadores
+    \item Tiempo de operación: 2 días después del ensamblado
+\end{itemize}
+
+\textbf{Paso 1:} Calcular el MTTF del sistema
+\begin{align*}
+    \text{MTTF}_{\text{sistema}} &\approx \frac{\text{MTTF}_{\text{computador}} \times \text{computadores tolerables}}{\text{total de computadores}} \\
+    &= \frac{3 \text{ meses} \times 5 \text{ computadores}}{100 \text{ computadores}} \\
+    &= 0.15 \text{ meses}
+\end{align*}
+
+\textbf{Paso 2:} Convertir a días
+\begin{align*}
+    \text{MTTF}_{\text{sistema}} &= 0.15 \text{ meses} \times \frac{30.5 \text{ días}}{1 \text{ mes}} \\
+    &\approx 4.57 \text{ días}
+\end{align*}
+
+\textbf{Paso 3:} Calcular $\lambda$ (tasa de fallos)
+Usando la relación $\lambda = \frac{1}{\text{MTTF}}$:
+\begin{align*}
+    \lambda &= \frac{1}{4.57 \text{ días}} \\
+    &\approx 0.219 \text{ fallos/día}
+\end{align*}
+
+\textbf{Paso 4:} Aplicar la fórmula de confiabilidad (ecuación \ref{eq:confiabilidad})
+\begin{align*}
+    R(t) &= e^{-\lambda (t-t_0)} \\
+    R(2) &= e^{-0.219 \times (2-0)} \\
+    &= e^{-0.438} \\
+    &\approx 0.65 = 65\%
+\end{align*}
+
+\textbf{Respuesta:} La probabilidad de que el sistema esté funcionando el día del desfile es del \importante{65\%}.
+\end{examplebox}
+
+\subsection{Mantenibilidad}
+
+La mantenibilidad se refiere al tiempo requirido para que el sistema sea restaurado a un estado operativo después de una falla.
+
+\begin{formulabox}
+\textbf{Mantenibilidad}
+\begin{equation}
+    \formula{M(t) = e^{-\mu t}}
+    \label{eq:mantenibilidad}
+\end{equation}
+Donde:
+\begin{itemize}
+    \item $M(t)$: Mantenibilidad en el tiempo t
+    \item $\mu$: Taza de reparacion = $\frac{1}{MTTR}$
+    \item $MTTR$: Tiempo medio de reparación (Mean Time To Repair)
+\end{itemize}
+\end{formulabox}
+
+\subsubsection{Ejemplo de Mantenibilidad}
+
+\begin{examplebox}
+\textbf{Ejemplo: Mantenibilidad del cluster de Raspberry Pi}
+
+\textbf{Problema:}
+El mismo cluster de Raspberry Pi del desfile tiene una falla durante el evento. El equipo de soporte técnico tiene un tiempo promedio de reparación (MTTR) de 45 minutos para solucionar cualquier problema del sistema.
+
+¿Cuál es la probabilidad de que el sistema sea reparado en menos de 30 minutos después de detectada la falla?
+
+\textbf{Datos dados:}
+\begin{itemize}
+    \item MTTR del sistema: 45 minutos
+    \item Tiempo objetivo de reparación: 30 minutos
+    \item Se quiere calcular: $P(\text{reparado antes de } t = 30 \text{ min})$
+\end{itemize}
+
+\textbf{Paso 1:} Calcular $\mu$ (tasa de reparación)
+Usando la relación $\mu = \frac{1}{\text{MTTR}}$:
+\begin{align*}
+    \mu &= \frac{1}{\text{MTTR}} \\
+    &= \frac{1}{45 \text{ minutos}} \\
+    &\approx 0.0222 \text{ reparaciones/minuto}
+\end{align*}
+
+\textbf{Paso 2:} Aplicar la fórmula de mantenibilidad (ecuación \ref{eq:mantenibilidad})
+
+La fórmula $M(t) = e^{-\mu t}$ representa la probabilidad de que el sistema \textbf{NO} sea reparado en el tiempo $t$. 
+
+Por lo tanto, la probabilidad de que \textbf{SÍ} sea reparado es:
+\begin{align*}
+    P(\text{reparado en } t) &= 1 - M(t) \\
+    &= 1 - e^{-\mu t}
+\end{align*}
+
+\textbf{Paso 3:} Sustituir valores
+\begin{align*}
+    P(\text{reparado en 30 min}) &= 1 - e^{-0.0222 \times 30} \\
+    &= 1 - e^{-0.666} \\
+    &= 1 - 0.514 \\
+    &= 0.486 = 48.6\%
+\end{align*}
+
+\textbf{Verificación:} En $t = \text{MTTR} = 45$ minutos:
+\begin{align*}
+    P(\text{reparado en 45 min}) &= 1 - e^{-0.0222 \times 45} \\
+    &= 1 - e^{-1} \\
+    &= 1 - 0.368 = 63.2\%
+\end{align*}
+
+\textbf{Respuesta:} La probabilidad de que el sistema sea reparado en menos de 30 minutos es del \importante{48.6\%}.
+
+\nota{A los 45 minutos (MTTR), la probabilidad de reparación es aproximadamente 63.2\%, lo que es consistente con la definición de MTTR.}
+\end{examplebox}
+
+
+\subsection{Disponibilidad}
+
+Este corresponde al porcentaje de tiempo en que el sistema está operativo y disponible para su uso.
+
+\begin{formulabox}
+\textbf{Disponibilidad}
+\begin{equation}
+    \formula{A = \frac{MTTF}{MTBF} = \frac{MTTF}{MTTF + MTTR}}
+    \label{eq:disponibilidad}
+\end{equation}
+Donde:
+\begin{itemize}
+    \item $A$: Disponibilidad
+    \item $MTTF$: Tiempo medio hasta la falla (Mean Time To Failure)
+    \item $MTTR$: Tiempo medio de reparación (Mean Time To Repair)
+    \item $MTBF$: Tiempo medio entre fallas (Mean Time Between Failures) = $MTTF + MTTR$
+\end{itemize}
+\end{formulabox}
+
+\subsubsection{Ejemplo de Disponibilidad}
+
+\begin{examplebox}
+\textbf{Ejemplo: Disponibilidad del cluster de Raspberry Pi}
+
+\textbf{Problema:}
+Para evaluar la disponibilidad a largo plazo del cluster de Raspberry Pi del desfile, necesitamos considerar tanto el tiempo que funciona sin fallos como el tiempo que toma repararlo cuando falla.
+
+Usando los datos de los ejemplos anteriores:
+\begin{itemize}
+    \item MTTF del sistema: 4.57 días (del ejemplo de confiabilidad)
+    \item MTTR del sistema: 45 minutos (del ejemplo de mantenibilidad)
+\end{itemize}
+
+¿Cuál es la disponibilidad del sistema?
+
+\textbf{Datos dados:}
+\begin{itemize}
+    \item MTTF del sistema: 4.57 días
+    \item MTTR del sistema: 45 minutos
+    \item Se quiere calcular: Disponibilidad ($A$)
+\end{itemize}
+
+\textbf{Paso 1:} Convertir unidades para que sean consistentes
+\begin{align*}
+    \text{MTTF} &= 4.57 \text{ días} \times \frac{24 \text{ horas}}{1 \text{ día}} \times \frac{60 \text{ min}}{1 \text{ hora}} \\
+    &= 4.57 \times 1440 = 6580.8 \text{ minutos}
+\end{align*}
+
+\textbf{Paso 2:} Calcular MTBF (Tiempo medio entre fallas)
+Usando la relación $\text{MTBF} = \text{MTTF} + \text{MTTR}$:
+\begin{align*}
+    \text{MTBF} &= \text{MTTF} + \text{MTTR} \\
+    &= 6580.8 + 45 \\
+    &= 6625.8 \text{ minutos}
+\end{align*}
+
+\textbf{Paso 3:} Aplicar la fórmula de disponibilidad (ecuación \ref{eq:disponibilidad})
+\begin{align*}
+    A &= \frac{\text{MTTF}}{\text{MTBF}} \\
+    &= \frac{\text{MTTF}}{\text{MTTF} + \text{MTTR}} \\
+    &= \frac{6580.8}{6625.8} \\
+    &= 0.9932 = 99.32\%
+\end{align*}
+
+\textbf{Paso 4:} Interpretación del resultado
+\begin{align*}
+    \text{Tiempo de operación} &= A \times 100\% = 99.32\% \\
+    \text{Tiempo de inactividad} &= (1-A) \times 100\% = 0.68\%
+\end{align*}
+
+En términos prácticos, esto significa que:
+\begin{itemize}
+    \item Por cada 100 horas de operación planeada, el sistema estará disponible 99.32 horas
+    \item El sistema estará inactivo (en reparación) solo 0.68 horas de cada 100 horas
+    \item En un año (8760 horas), el sistema estará inactivo aproximadamente 60 horas
+\end{itemize}
+
+\textbf{Respuesta:} La disponibilidad del sistema es del \importante{99.32\%}, lo que representa un excelente nivel de servicio.
+
+\nota{La alta disponibilidad se debe principalmente al MTTR relativamente corto (45 min) comparado con el MTTF (4.57 días). Reducir el MTTR es una estrategia efectiva para mejorar la disponibilidad.}
+\end{examplebox}
+
+
+
+
 
 
 \section{Conceptos Fundamentales}
@@ -508,6 +738,8 @@ print(f"La fuerza es: {resultado} N")
 \toprule
 \textbf{Nombre} & \textbf{Fórmula} & \textbf{Unidades} \\
 \midrule
+Confiabilidad & $R(t) = e^{-\lambda (t-t_0)}$ & N/A \\
+Mantenibilidad & $M(t) = e^{-\mu t}$ & N/A \\
 Segunda Ley de Newton & $F = ma$ & N (Newtons) \\
 Energía-Masa & $E = mc^2$ & J (Joules) \\
 Ley de Ohm & $V = IR$ & V (Voltios) \\
