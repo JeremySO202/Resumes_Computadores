@@ -644,8 +644,41 @@ Eficiencia costo-beneficio:
 \nota{La Opción A es superior porque mejora la parte que consume más tiempo (60\% vs 40\%), demostrando el principio de Amdahl: "mejorar el componente que más tiempo consume da mayores beneficios".}
 \end{examplebox}
 
+\section{Desempeño}
 
+El desenmpeño de un sistema se mide distinto en cada campo:
+\begin{itemize}
+    \item ISP: Calidad de imagen, error.
+    \item ML: Precisión, FNR/FPR, F1.
+    \item Memorias: Accesos a memoria por segundo.
+    \item CPU's: Instrucciones por segundo, tiempo de ejecución.
+    \begin{itemize}
+        \item Latencia: Tiempo para completar una tarea.
+        \item Throughput: Tareas completadas por unidad de tiempo.
+    \end{itemize}
+\end{itemize}
 
+\subsection{Otra metricas de evaluacion}
+
+\begin{itemize}
+    \item Costo: Costo por compra de procesador, costo de area de silicio(VLSI).
+    \item Potencia y Energía: Claves para un CPU, medidas por programas especificos.
+    \item Predicibilidad: Importante para tiempo real, complicado gracias al pipeline, memorias, etc.
+    \item Seguridad: No es posible medirlo, que no se encuentren fallas no implica que no existan.
+\end{itemize}
+
+\subsection{Benchmark}
+
+Instrumento que compara varios sistemas bajo las mismas condiciones (aplicaciones reales). Recurso de software que mide el desempeño de un sistema, permite evaluar y discriminar la mejor opcion. Existen varios tipos:
+\begin{itemize}
+    \item PARSEC: Simulacion de sistemas, multihilo.
+    \item SPEC: CPU, memoria, compiladores.
+    \item EEMBC: Sistemas embebidos.
+    \item BDTi: DSP's.
+    \item Drystone: Juegos.
+    \item MLPerf: Machine Learning.
+\end{itemize}
+    
 
 \section{Conceptos Fundamentales}
 
