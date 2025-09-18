@@ -1,0 +1,46 @@
+# Archivo .gitignore para proyectos LaTeX
+
+# Archivos de compilación LaTeX
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.lol
+*.idx
+*.ind
+*.ilg
+*.nav
+*.snm
+*.vrb
+*.xdv
+
+# Archivos temporales del sistema
+.DS_Store
+Thumbs.db
+*.tmp
+*.temp
+
+# Archivos de backup
+*.bak
+*~
+*.swp
+*.swo
+
+# Directorios de compilación
+build/
+dist/
+
+# Archivos de logs personalizados
+compilacion_log.txt
+
+# Mantener la estructura de directorios pero ignorar archivos temporales
+imagenes/.gitkeep
