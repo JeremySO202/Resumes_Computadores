@@ -37,8 +37,8 @@
     filecolor=magenta,      
     urlcolor=cyan,
     citecolor=red,
-    pdftitle={Resumen para Examen},
-    pdfauthor={Tu Nombre},
+    pdftitle={Arquitectura de Computadores I - Resumen para Examen},
+    pdfauthor={Jeremy Serracin Oporta},
 }
 
 % ================================
@@ -47,8 +47,8 @@
 \setlength{\headheight}{14pt}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\textbf{Encabezado Izquierdo}}
-\fancyhead[R]{\textbf{Encabezado Derecho}}
+\fancyhead[L]{\textbf{Resumen - Arquitectura de Computadores I}}
+\fancyhead[R]{\textbf{Examen 1}}
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.4pt}
@@ -139,16 +139,14 @@
     \vspace{-2cm}
     \Huge\textbf{Resumen para Examen} \\
     \vspace{0.5cm}
-    \Large [NOMBRE DE LA MATERIA] \\
+    \Large Arquitectura de Computadores I \\
     \vspace{0.3cm}
-    \large Examen [NÚMERO] - [FECHA]
+    \large Examen 1 - II Semestre 2025
 }
 \author{
-    \textbf{Estudiante:} [TU NOMBRE] \\
-    \textbf{Profesor:} [NOMBRE DEL PROFESOR] \\
-    \textbf{Carrera:} [TU CARRERA]
+    \textbf{Estudiante:} Jeremy Serracin Oporta \\
 }
-\date{\today}
+\date{Ultima actualización: \today}
 
 \begin{document}
 
@@ -159,22 +157,6 @@
 \thispagestyle{empty}
 
 \vspace{1cm}
-
-\begin{center}
-\fbox{
-    \parbox{0.8\textwidth}{
-        \centering
-        \textbf{INSTRUCCIONES DE USO:} \\
-        \vspace{0.3cm}
-        1. Reemplaza los campos entre [CORCHETES] con tu información \\
-        2. Añade contenido en las secciones correspondientes \\
-        3. Usa los entornos personalizados para destacar información \\
-        4. Agrega imágenes en la carpeta 'imagenes/' \\
-        5. Compila con pdflatex dos veces para las referencias
-    }
-}
-\end{center}
-
 \newpage
 
 % ================================
@@ -186,6 +168,124 @@
 % ================================
 % CONTENIDO PRINCIPAL
 % ================================
+
+\section{Introducción}
+
+\nota{La seccion de introduccion es justamente lo que dice, una introduccion, puede ser saltada pero se recomienda leer al menos una vez.}
+
+\subsection{Que es un computador?}
+
+Un computador es una máquina electrónica que procesa datos y realiza cálculos a alta velocidad. Está compuesto por hardware y software, y puede ejecutar una variedad de tareas, desde operaciones matemáticas simples hasta simulaciones complejas.
+
+\subsubsection{Primer microprocesador: Intel 4004}
+
+El Intel 4004, lanzado en 1971, fue el primer microprocesador comercial del mundo. Tenía una arquitectura de 8 bits y a una frecuencia de reloj de 740 kHz. Usaba Arquitectura Harvard y estaba diseñado para aplicaciones de calculadoras.
+
+\subsubsection{Eventos importantes}
+
+
+
+\textbf{Detalles de los eventos:}
+\begin{itemize}
+    \item \textbf{1950's:} Creación del lenguaje ensamblador
+    \item \textbf{1952:} Grace Hopper - Primer compilador
+    \item \textbf{1958:} Jack St. Clair - Primer circuito integrado
+    \item \textbf{1970:} Laboratorios Bell - Primer procesador de señales digitales
+    \item \textbf{1979:} Richard Stallman - Sistema operativo GNU
+    \item \textbf{1983:} Acorn Computers - Lanzamiento ARM1
+    \item \textbf{1985:} Primera arquitectura ARM comercial
+    \item \textbf{1991:} Linus Torvalds - Creación de Linux
+    \item \textbf{2005:} IBM, Intel y AMD - Primeros procesadores multinúcleo
+\end{itemize}
+
+\subsubsection{Ley de Moore}
+
+La Ley de Moore, formulada por Gordon Moore en 1965, establece que el número de transistores en un microprocesador se duplica aproximadamente cada dos años, lo que implica un aumento exponencial en la capacidad de procesamiento y una disminución en el costo por transistor. Esta tendencia ha sido un motor clave en el avance de la tecnología de semiconductores y ha permitido el desarrollo de computadoras más potentes y eficientes.
+
+\subsection{Clases de Computadores}
+
+\begin{itemize}
+    \item Dispositivos moviles: Smartphones, tablets
+    \item Computadoras personales: Laptops, desktops
+    \item Servidores: Manejo de datos y aplicaciones en red
+    \item Clusters: Conjunto de computadoras trabajando juntas
+    \item Embebidos: Sistemas integrados en otros dispositivos
+    \begin{itemize}
+        \item SoC: System on Chip
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Clasificación por paralelismo}
+
+\begin{itemize}
+    \item Instruccion(ILP): Pipeline, VLIW, Superescalar, operaciones
+    \item Hilo(TLP): SMT
+    \item Datos: Arquitecturas vectoriales y GPU's
+    \item Peticion(tareas): IPC
+\end{itemize}
+
+\subsection{Arquitectura de un computador}
+
+La arquitectura es el Set de Instrucciones (ISA).
+
+Componentes de un set de instrucciones:
+\begin{itemize}
+    \item Clase de ISA: Acceso a memoria / uso de operandos
+    \begin{itemize}
+        \item Registro-Memoria: x86
+        \item Load / Store: ARM / MIPS
+    \end{itemize}
+    \item Direccionamiento de memoria: endianness, aliniamiento
+    \item Metodos de Direccionamiento
+    \item Tipos y tamano de operandos
+    \item Operaciones
+    \item Control de flujo
+    \item Encodificacion de instrucciones
+\end{itemize}
+
+\subsubsection{Microarquitectura}
+La microarquitectura es la implementación física de una arquitectura de computador. Define cómo se organizan y conectan los componentes internos del procesador, como la unidad de control, la unidad aritmético-lógica (ALU), los registros, las cachés y las unidades de ejecución. La microarquitectura determina el rendimiento, la eficiencia energética y la capacidad de procesamiento del procesador.
+
+
+
+
+% ================================
+% PLANTILLA DE CONTENIDO
+% ================================
+
+\subsection{Tendencias en tecnologias}
+
+\begin{itemize}
+    \item Tecnología de circuitos integrados
+    \begin{itemize}
+        \item La densidad aumenta un 35\% por año.
+        \item La oblea solo aumenta un 10\% o 20\% por año.
+    \end{itemize}
+    \item DRAM (Dynamic RAM)
+    \begin{itemize}
+        \item La capacidad de la DRAM aumenta un 25-40\% por año.
+        \item Al inicio, en 1990's, aumentaba un 60\% por año.
+        \item Disminuyó con el tiempo.
+        \item Existe un limite físico conocido como "Memory Wall", que debido al capacitor de la DRAM, aumentar su capacidad más allá de cierto punto es inviable.
+    \end{itemize}
+    \item Memoria Flash
+    \begin{itemize}
+        \item Evolución de EEPROM.
+        \item No Volátil, utilizada en dispositivos móviles.
+        \item Capacidad se duplica cada 2 años, 15 o 20 veces más barata que la DRAM.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Taxonomia de Flynn}
+
+\begin{itemize}
+    \item SISD (Single Instruction Single Data): Procesadores tradicionales, un solo flujo de instrucciones y datos.
+    \item SIMD (Single Instruction Multiple Data): Procesadores vectoriales y GPU's, una instrucción opera sobre múltiples datos simultáneamente.
+    \item MISD (Multiple Instruction Single Data): Arquitecturas raras, múltiples instrucciones operan sobre un solo flujo de datos.
+    \item MIMD (Multiple Instruction Multiple Data): Procesadores multinúcleo y sistemas distribuidos, múltiples flujos de instrucciones y datos.
+\end{itemize}
+
+
 
 \section{Conceptos Fundamentales}
 
