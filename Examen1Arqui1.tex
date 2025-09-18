@@ -512,7 +512,137 @@ En términos prácticos, esto significa que:
 \nota{La alta disponibilidad se debe principalmente al MTTR relativamente corto (45 min) comparado con el MTTF (4.57 días). Reducir el MTTR es una estrategia efectiva para mejorar la disponibilidad.}
 \end{examplebox}
 
+\section{Ley de Amdahl}
 
+La Ley de Amdahl proporciona una fórmula para encontrar la mejora en el rendimiento de un sistema cuando solo una parte del sistema se mejora.
+
+\begin{formulabox}
+\textbf{Ley de Amdahl}
+\begin{equation}
+    \formula{Speedup_{overall} = \frac{1}{(1 - Fraction_{enhanced}) + \frac{Fraction_{enhanced}}{Speedup_{enhanced}}} = \frac{Execution_{old}}{Execution_{new}}}
+    \label{eq:amdahl}
+\end{equation}
+
+Donde:
+\begin{itemize}
+    \item $Speedup_{overall}$: Mejora total del sistema
+    \item $Fraction_{enhanced}$: Fracción del sistema que se mejora
+    \item $Speedup_{enhanced}$: Mejora en la parte mejorada del sistema
+    \item $Execution_{old}$: Tiempo de ejecución original
+    \item $Execution_{new}$: Tiempo de ejecución después de la mejora
+\end{itemize}
+\end{formulabox}
+
+\subsection{Ejemplo de la Ley de Amdahl}
+
+\begin{examplebox}
+\textbf{Ejemplo: Mejora de un sistema de procesamiento de audio}
+
+\textbf{Problema:}
+Se ha diseñado un computador para adquisición y procesamiento digital de audio sobre una señal de un micrófono. El sistema está conformado por un CPU y un ADC, más la interfaz necesaria para la comunicación entre ambos.
+
+\textbf{Datos del sistema:}
+\begin{itemize}
+    \item CPU: 2 ciclos por instrucción, frecuencia de 1 MHz
+    \item Tiempo total de ejecución: 50 ms
+    \item Aplicación: 10,000 instrucciones
+    \item Tiempo se divide en: computación + conversión A/D
+\end{itemize}
+
+\textbf{Opciones de mejora:}
+\begin{itemize}
+    \item Opción A: Reducir 50\% el tiempo de conversión del ADC (costo: \$7,000)
+    \item Opción B: Duplicar la frecuencia del CPU (costo: \$5,000)
+\end{itemize}
+
+\textbf{Paso 1:} Calcular el tiempo de computación del CPU
+\begin{align*}
+    \text{Tiempo de CPU} &= \frac{\text{Instrucciones} \times \text{CPI}}{\text{Frecuencia}} \\
+    &= \frac{10,000 \text{ inst} \times 2 \text{ ciclos/inst}}{1 \times 10^6 \text{ Hz}} \\
+    &= \frac{20,000}{1 \times 10^6} = 0.02 \text{ s} = 20 \text{ ms}
+\end{align*}
+
+\textbf{Paso 2:} Calcular el tiempo de conversión A/D
+\begin{align*}
+    \text{Tiempo ADC} &= \text{Tiempo total} - \text{Tiempo CPU} \\
+    &= 50 \text{ ms} - 20 \text{ ms} = 30 \text{ ms}
+\end{align*}
+
+\textbf{Paso 3:} Analizar Opción A - Mejorar ADC en 50\%
+
+Fracción del sistema mejorada:
+\begin{align*}
+    \text{Fraction}_{enhanced} &= \frac{\text{Tiempo ADC}}{\text{Tiempo total}} = \frac{30}{50} = 0.6
+\end{align*}
+
+Mejora en la parte mejorada:
+\begin{align*}
+    \text{Speedup}_{enhanced} &= \frac{1}{1-0.5} = 2 \text{ (50\% de reducción)}
+\end{align*}
+
+Aplicando la Ley de Amdahl (ecuación \ref{eq:amdahl}):
+\begin{align*}
+    \text{Speedup}_{overall} &= \frac{1}{(1 - \text{Fraction}_{enhanced}) + \frac{\text{Fraction}_{enhanced}}{\text{Speedup}_{enhanced}}} \\
+    &= \frac{1}{(1 - 0.6) + \frac{0.6}{2}} \\
+    &= \frac{1}{0.4 + 0.3} = \frac{1}{0.7} = 1.43
+\end{align*}
+
+Nuevo tiempo de ejecución:
+\begin{align*}
+    \text{Tiempo nuevo} &= \frac{\text{Tiempo original}}{\text{Speedup}} = \frac{50}{1.43} = 35 \text{ ms}
+\end{align*}
+
+\textbf{Paso 4:} Analizar Opción B - Duplicar frecuencia del CPU
+
+Fracción del sistema mejorada:
+\begin{align*}
+    \text{Fraction}_{enhanced} &= \frac{\text{Tiempo CPU}}{\text{Tiempo total}} = \frac{20}{50} = 0.4
+\end{align*}
+
+Mejora en la parte mejorada:
+\begin{align*}
+    \text{Speedup}_{enhanced} &= 2 \text{ (frecuencia duplicada)}
+\end{align*}
+
+Aplicando la Ley de Amdahl:
+\begin{align*}
+    \text{Speedup}_{overall} &= \frac{1}{(1 - 0.4) + \frac{0.4}{2}} \\
+    &= \frac{1}{0.6 + 0.2} = \frac{1}{0.8} = 1.25
+\end{align*}
+
+Nuevo tiempo de ejecución:
+\begin{align*}
+    \text{Tiempo nuevo} &= \frac{50}{1.25} = 40 \text{ ms}
+\end{align*}
+
+\textbf{Paso 5:} Comparación y recomendación
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Opción} & \textbf{Speedup} & \textbf{Tiempo final} & \textbf{Costo} \\
+\midrule
+A: Mejorar ADC & 1.43 & 35 ms & \$7,000 \\
+B: Mejorar CPU & 1.25 & 40 ms & \$5,000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Eficiencia costo-beneficio:
+\begin{align*}
+    \text{Opción A:} \quad \frac{1.43 - 1}{\$7,000} &= \frac{0.43}{\$7,000} = 61.4 \times 10^{-6} \text{ speedup/\$} \\
+    \text{Opción B:} \quad \frac{1.25 - 1}{\$5,000} &= \frac{0.25}{\$5,000} = 50.0 \times 10^{-6} \text{ speedup/\$}
+\end{align*}
+
+\textbf{Respuestas:}
+\begin{enumerate}[label=\textbf{\alph*)}]
+    \item \textbf{Mayor mejora:} \importante{Opción A (mejorar ADC)} da el mayor speedup (1.43 vs 1.25)
+    \item \textbf{Recomendación:} \importante{Opción A} también tiene mejor relación costo-beneficio
+\end{enumerate}
+
+\nota{La Opción A es superior porque mejora la parte que consume más tiempo (60\% vs 40\%), demostrando el principio de Amdahl: "mejorar el componente que más tiempo consume da mayores beneficios".}
+\end{examplebox}
 
 
 
@@ -740,6 +870,8 @@ print(f"La fuerza es: {resultado} N")
 \midrule
 Confiabilidad & $R(t) = e^{-\lambda (t-t_0)}$ & N/A \\
 Mantenibilidad & $M(t) = e^{-\mu t}$ & N/A \\
+Disponibilidad & $A = \frac{MTTF}{MTTF + MTTR}$ & N/A \\
+Ley de Amdahl & $Speedup_{overall} = \frac{1}{(1 - Fraction_{enhanced}) + \frac{Fraction_{enhanced}}{Speedup_{enhanced}}}$ & N/A \\
 Segunda Ley de Newton & $F = ma$ & N (Newtons) \\
 Energía-Masa & $E = mc^2$ & J (Joules) \\
 Ley de Ohm & $V = IR$ & V (Voltios) \\
