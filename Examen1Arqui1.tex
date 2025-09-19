@@ -171,8 +171,6 @@
 
 \section{Introducción}
 
-\nota{La seccion de introduccion es justamente lo que dice, una introduccion, puede ser saltada pero se recomienda leer al menos una vez.}
-
 \subsection{Que es un computador?}
 
 Un computador es una máquina electrónica que procesa datos y realiza cálculos a alta velocidad. Está compuesto por hardware y software, y puede ejecutar una variedad de tareas, desde operaciones matemáticas simples hasta simulaciones complejas.
@@ -840,6 +838,185 @@ Arquitectura de computador que utiliza un conjunto de instrucciones reducido y s
 
     \nota{La arquitectura RISC fue diseñada para maximizar la eficiencia del hardware y permitir ciclos de reloj más rápidos. Aunque puede requerir más instrucciones para realizar tareas complejas, la simplicidad del conjunto de instrucciones permite un diseño de hardware más eficiente y un mejor rendimiento en muchos casos.}
 \end{conceptbox}
+
+\section{Principios del ISA}
+
+El conjunto de instrucciones (ISA) es la interfaz entre el hardware y el software de un computador. Define las instrucciones que el procesador puede ejecutar, los modos de direccionamiento, los registros disponibles y otros aspectos clave del funcionamiento del sistema.
+
+\subsection{Clases de ISA}
+
+Los ISA se pueden clasificar en varias categorías según la forma en que se almacenan y se referencian los operandos:
+
+\subsubsection{Stack(Pila)}
+Arquitectura donde las operaciones se realizan utilizando una pila (stack) para almacenar operandos y resultados. Las instrucciones típicamente no especifican operandos explícitos, ya que operan en los elementos en la cima de la pila.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{imagenes/PrincipiosISA/Stack.png}
+\caption{Ejecucion de instrucciones en arquitectura Stack}
+\label{fig:stack}
+\end{figure}
+
+\subsubsection{Acumulador}
+Arquitectura donde las operaciones se realizan utilizando un registro acumulador para almacenar operandos y resultados. Las instrucciones típicamente operan en el acumulador y un operando explícito que se encuentra en la memoria.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{imagenes/PrincipiosISA/Acumulador.png}
+\caption{Ejecucion de instrucciones en arquitectura Acumulador}
+\label{fig:acumulador}
+\end{figure}
+
+\subsubsection{Registro-Memoria}
+
+Arquitectura donde las operaciones se realizan utilizando registros y la memoria para almacenar operandos y resultados. Las instrucciones típicamente especifican operandos en registros y en la memoria.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.6\textwidth]{imagenes/PrincipiosISA/RegMem.png}
+\caption{Ejecucion de instrucciones en arquitectura Registro-Memoria}
+\label{fig:registro_memoria}
+\end{figure}
+
+\subsubsection{Registro-Registro (Load/Store)}
+Arquitectura donde las operaciones se realizan utilizando registros para almacenar operandos y resultados. Las instrucciones típicamente solo operan en registros, y las operaciones de carga y almacenamiento se utilizan para mover datos entre la memoria y los registros.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{imagenes/PrincipiosISA/RegReg.png}
+\caption{Ejecucion de instrucciones en arquitectura Registro-Registro}
+\label{fig:registro_registro}
+\end{figure}
+
+\subsubsection{Ejercicio de Clasificación de ISA}
+
+\begin{examplebox}
+\textbf{Ejercicio: Clasificación de ISA}
+Represente las siguientes instrucciones en las arquitecturas Stack, Acumulador, Registro-Memoria y Registro-Registro (Load/Store):
+\begin{itemize}
+    \item $A = B + C$
+    \item $A = B + C * D$
+\end{itemize}
+
+\textbf{Solución:}
+
+\textbf{1. Para la expresión A = B + C:}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}p{3cm}p{10cm}@{}}
+\toprule
+\textbf{Arquitectura} & \textbf{Secuencia de Instrucciones} \\
+\midrule
+\textbf{Stack} & 
+\begin{minipage}[t]{10cm}
+\texttt{PUSH B} \\
+\texttt{PUSH C} \\
+\texttt{ADD} \\
+\texttt{POP A}
+\end{minipage} \\
+\midrule
+\textbf{Acumulador} & 
+\begin{minipage}[t]{10cm}
+\texttt{LOAD B} \\
+\texttt{ADD C} \\
+\texttt{STORE A}
+\end{minipage} \\
+\midrule
+\textbf{Registro-Memoria} & 
+\begin{minipage}[t]{10cm}
+\texttt{LOAD R1, B} \\
+\texttt{ADD R1, C} \\
+\texttt{STORE A, R1}
+\end{minipage} \\
+\midrule
+\textbf{Registro-Registro} & 
+\begin{minipage}[t]{10cm}
+\texttt{LOAD R1, B} \\
+\texttt{LOAD R2, C} \\
+\texttt{ADD R3, R1, R2} \\
+\texttt{STORE A, R3}
+\end{minipage} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{2. Para la expresión A = B + C * D:}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}p{3cm}p{10cm}@{}}
+\toprule
+\textbf{Arquitectura} & \textbf{Secuencia de Instrucciones} \\
+\midrule
+\textbf{Stack} & 
+\begin{minipage}[t]{10cm}
+\texttt{PUSH B} \\
+\texttt{PUSH C} \\
+\texttt{PUSH D} \\
+\texttt{MUL} \\
+\texttt{ADD} \\
+\texttt{POP A}
+\end{minipage} \\
+\midrule
+\textbf{Acumulador} & 
+\begin{minipage}[t]{10cm}
+\texttt{LOAD C} \\
+\texttt{MUL D} \\
+\texttt{ADD B} \\
+\texttt{STORE A}
+\end{minipage} \\
+\midrule
+\textbf{Registro-Memoria} & 
+\begin{minipage}[t]{10cm}
+\texttt{LOAD R1, C} \\
+\texttt{MUL R1, D} \\
+\texttt{ADD R1, B} \\
+\texttt{STORE A, R1}
+\end{minipage} \\
+\midrule
+\textbf{Registro-Registro} & 
+\begin{minipage}[t]{10cm}
+\texttt{LOAD R1, B} \\
+\texttt{LOAD R2, C} \\
+\texttt{LOAD R3, D} \\
+\texttt{MUL R4, R2, R3} \\
+\texttt{ADD R5, R1, R4} \\
+\texttt{STORE A, R5}
+\end{minipage} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Análisis comparativo:}
+
+\begin{itemize}
+    \item \textbf{Stack:} Utiliza una pila implícita, las operaciones trabajan con los elementos del tope. Código compacto pero requiere gestión de pila.
+    
+    \item \textbf{Acumulador:} Todas las operaciones utilizan el acumulador como operando implícito. Simple pero limitado a un registro.
+    
+    \item \textbf{Registro-Memoria:} Permite operaciones directas entre registros y memoria. Más flexible que acumulador pero accesos frecuentes a memoria.
+    
+    \item \textbf{Registro-Registro (Load/Store):} Separa completamente las operaciones aritméticas de los accesos a memoria. Más instrucciones pero mayor paralelización y optimización.
+\end{itemize}
+
+\textbf{Número de instrucciones por arquitectura:}
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Arquitectura} & \textbf{A = B + C} & \textbf{A = B + C * D} & \textbf{Total} \\
+\midrule
+Stack & 4 & 6 & 10 \\
+Acumulador & 3 & 4 & 7 \\
+Registro-Memoria & 3 & 4 & 7 \\
+Registro-Registro & 4 & 6 & 10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\nota{El número de instrucciones no es el único factor determinante del rendimiento. Factores como la complejidad de decodificación, accesos a memoria, y posibilidad de paralelización también son importantes.}
+\end{examplebox}
 
 \section{Conceptos Fundamentales}
 
