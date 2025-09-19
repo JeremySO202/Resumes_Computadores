@@ -244,13 +244,6 @@ Componentes de un set de instrucciones:
 \subsubsection{Microarquitectura}
 La microarquitectura es la implementación física de una arquitectura de computador. Define cómo se organizan y conectan los componentes internos del procesador, como la unidad de control, la unidad aritmético-lógica (ALU), los registros, las cachés y las unidades de ejecución. La microarquitectura determina el rendimiento, la eficiencia energética y la capacidad de procesamiento del procesador.
 
-
-
-
-% ================================
-% PLANTILLA DE CONTENIDO
-% ================================
-
 \subsection{Tendencias en tecnologias}
 
 \begin{itemize}
@@ -1018,6 +1011,78 @@ Registro-Registro & 4 & 6 & 10 \\
 \nota{El número de instrucciones no es el único factor determinante del rendimiento. Factores como la complejidad de decodificación, accesos a memoria, y posibilidad de paralelización también son importantes.}
 \end{examplebox}
 
+\subsection{Direccionamiento}
+
+\subsubsection{Acceso a Memoria}
+
+Forma de interpretar y especificar direcciones de memoria.
+
+\begin{itemize}
+    \item Nivel de \textbf{byte} (8 bits): Direccionamiento byte a byte.
+    \item Nivel de \textbf{halfword} (16 bits): Direccionamiento en bloques de 2 bytes.
+    \item Nivel de \textbf{word} (32 bits): Direccionamiento en bloques de 4 bytes.
+    \item Nivel de \textbf{doubleword} (64 bits): Direccionamiento en bloques de 8 bytes.
+\end{itemize}
+
+\subsubsection{Ordenamiento de Bytes}
+
+El ordenamiento de bytes se refiere a la forma en que se organizan los bytes en la memoria. Existen dos tipos principales:
+
+\begin{itemize}
+    \item \textbf{Big Endian:} El byte más significativo se almacena en la dirección más baja.
+    \item \textbf{Little Endian:} El byte menos significativo se almacena en la dirección más baja.
+\end{itemize}
+
+\subsubsection{Aliniamiento}
+
+Los datos deben almacenarse en direcciones de memoria que sean múltiplos de su tamaño. Esto mejora la eficiencia del acceso a memoria.
+
+\begin{formulabox}
+\textbf{Aliniamiento de datos:}
+\begin{equation}
+    \formula{\text{Si } Address \mod Size = 0}
+    \label{eq:aliniamiento}
+\end{equation}
+
+\end{formulabox}
+
+\subsubsection{Modos de Direccionamiento}
+
+\begin{itemize}
+    \item \textbf{Registro:} El operando está en un registro.
+    \begin{itemize}
+        \item Ejemplo: \texttt{ADD R1, R2} (Regs[R1] = Regs[R1] + Regs[R2])
+    \end{itemize}
+    \item \textbf{Inmediato:} El operando es parte de la instrucción.
+    \begin{itemize}
+        \item Ejemplo: \texttt{ADD R1, \#5} (Regs[R1] = Regs[R1] + 5)
+    \end{itemize}
+    \item \textbf{Desplazamiento (Offset):} La dirección efectiva es la suma de un registro base y un desplazamiento.
+    \begin{itemize}
+        \item Ejemplo: \texttt{LOAD R1, 200(R2)} (Regs[R1] = Mem[Regs[R2] + 200])
+    \end{itemize}
+    \item \textbf{Indirecto:} La dirección efectiva está en un registro.
+    \begin{itemize}
+        \item Ejemplo: \texttt{LOAD R1, (R2)} (Regs[R1] = Mem[Regs[R2]])
+    \end{itemize}
+    \item \textbf{Indexado:} Similar al desplazamiento, pero el registro base se incrementa con otro registro.
+    \begin{itemize}
+        \item Ejemplo: \texttt{LOAD R1, (R2 + R3)} (Regs[R1] = Mem[Regs[R2] + Regs[R3]])
+    \end{itemize}
+    \item \textbf{Directo:} La dirección efectiva es un valor fijo en la instrucción.
+    \begin{itemize}
+        \item Ejemplo: \texttt{LOAD R1, (1000)} (Regs[R1] = Mem[1000])
+    \end{itemize}
+    \item \textbf{Indirecto a Memoria:} La dirección efectiva está en una dirección de memoria.
+    \begin{itemize}
+        \item Ejemplo: \texttt{LOAD R1, @(R2)} donde Regs[R1] = Mem[Mem[Regs[R2]]]
+    \end{itemize}
+\end{itemize}
+% ================================
+% PLANTILLA DE CONTENIDO
+% ================================
+
+
 \section{Conceptos Fundamentales}
 
 \begin{conceptbox}
@@ -1243,6 +1308,7 @@ Confiabilidad & $R(t) = e^{-\lambda (t-t_0)}$ & N/A \\
 Mantenibilidad & $M(t) = e^{-\mu t}$ & N/A \\
 Disponibilidad & $A = \frac{MTTF}{MTTF + MTTR}$ & N/A \\
 Ley de Amdahl & $Speedup_{overall} = \frac{1}{(1 - Fraction_{enhanced}) + \frac{Fraction_{enhanced}}{Speedup_{enhanced}}}$ & N/A \\
+Aliniamiento & $Address \mod Size = 0$ & N/A \\
 Segunda Ley de Newton & $F = ma$ & N (Newtons) \\
 Energía-Masa & $E = mc^2$ & J (Joules) \\
 Ley de Ohm & $V = IR$ & V (Voltios) \\
