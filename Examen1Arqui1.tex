@@ -1078,6 +1078,298 @@ Los datos deben almacenarse en direcciones de memoria que sean múltiplos de su 
         \item Ejemplo: \texttt{LOAD R1, @(R2)} donde Regs[R1] = Mem[Mem[Regs[R2]]]
     \end{itemize}
 \end{itemize}
+
+\subsection{Operandos y operaciones}
+\subsubsection{Tipos de Operandos}
+Los operandos son los datos sobre los que se realizan las operaciones. Existen varios tipos de operandos:
+
+\begin{itemize}
+    \item \textbf{Byte: } 8 bits
+    \item \textbf{Halfword: } 16 bits
+    \item \textbf{Word/punto flotante de precisión simple: } 32 bits
+    \item \textbf{Doubleword/punto flotante de precisión doble: } 64 bits
+    \item \textbf{Enteros con signo: } representados con complemento a 2.
+    \item \textbf{Enteros sin signo: } solo valores positivos.
+    \item \textbf{Punto flotante: } representados según el estándar IEEE 754.
+    \item \textbf{Caracteres: } representados en codificación ASCII o Unicode.
+    \item \textbf{Decimal: } representados en formato BCD (Binary-Coded Decimal).
+\end{itemize}
+\subsubsection{Tipos de Operaciones}
+
+Las operaciones son las acciones que se realizan sobre los operandos. Existen varios tipos de operaciones:
+
+\begin{itemize}
+    \item \textbf{Aritméticas:} Suma, resta, multiplicación, división, incremento, decremento.
+    \item \textbf{Lógicas:} AND, OR, NOT, XOR.
+    \item \textbf{Transeferencia de datos:} Carga (LOAD), almacenamiento (STORE), movimiento (MOVE).
+    \item \textbf{Control de flujo:} Ramas (BRANCH), Saltos (JUMP), llamadas a subrutinas (CALL), retornos (RETURN).
+    \item \textbf{Llamadas a sistema:} Interacción con el sistema operativo.
+    \item \textbf{Punto flotante:} Operaciones específicas para números en formato de punto flotante.
+    \item \textbf{Cadenas de caracteres:} Operaciones para manipular cadenas de texto.
+    \item \textbf{Graficas y multimedia:} Operaciones para procesamiento de imágenes, audio y video.
+\end{itemize}
+
+\nota{Para el control de flujo se suele usar un direccionamiento relativo, donde la dirección de destino es un desplazamiento respecto a la instrucción actual. A veces no es posible usar direccionamiento relativo, por ejemplo en saltos a direcciones absolutas o llamadas a funciones.}
+
+\subsection{Encodificacion de Instrucciones}
+
+Es como se representan las instrucciones en bits dentro del procesador. La encodificación de instrucciones puede afectar a parametros de implementación del set(area, complejidad, potencia). Al diseñar un conjunto de instrucciones, es importante considerar la encodificación para asegurar que las instrucciones se representen de manera eficiente y efectiva, ademas debe de considerar:
+
+\begin{itemize}
+    \item Capacidad de tener registros y modos de direccionamiento diferentes.
+    \item El impacto del tamaño de los registros y modos de direccionamiento en el tamaño de las instrucciones.
+    \item Instrucciones de longitud fija vs variable(pipeline, determinismo).
+\end{itemize}
+
+Algunas formas comunes de encodificación incluyen:
+
+\begin{itemize}
+    \item \textbf{Longitud variable:} Múltiples métodos de direccionamiento, instrucciones de diferentes longitudes. Ejemplo: CISC.
+    \item \textbf{Longitud fija:} Todas las instrucciones tienen la misma longitud. Ejemplo: RISC.
+    \item \textbf{Híbrido:} Combinación de instrucciones de longitud fija y variable.
+\end{itemize}
+
+\subsection{RISC-V}
+
+RISC-V es una arquitectura de conjunto de instrucciones (ISA) abierta y libre de royalties basada en el principio RISC (Reduced Instruction Set Computer). Fue diseñada para ser simple, eficiente y extensible, permitiendo a los diseñadores de hardware y software crear sistemas personalizados sin restricciones de licencias.
+
+\begin{conceptbox}
+    \textbf{Principales características de RISC-V:}
+    \begin{itemize}
+        \item \textbf{Arquitectura Load/Store:} RISC-V utiliza una arquitectura de carga/almacenamiento, donde las operaciones aritméticas se realizan solo en registros y la memoria se utiliza únicamente para cargar y almacenar datos.
+        \item \textbf{Modos de direccionamiento:} Base + desplazamiento, inmediato de 12 bits, registro(jalr). Accesos a memoria alineados.
+        \item \textbf{Tipos de datos:} RV32I (32 bits), RV64I (64 bits). También existen extensiones (M, A, C, V).
+        \item \textbf{Operaciones:} Nucleo reducido (load, store, add, sub, sll, srl, sra, and, or, xor, slt).
+        \item \textbf{Control de flujo:} Branches (beq, bne, blt, bge), jumps (jal, jalr) y retornos (ret).
+        \item \textbf{Encodificacion:} Instrucciones de 32 bits, existe una extencion comprimida 'C' (16 bits), cuenta con 6 formatos de instruccion.
+        \item 
+    \end{itemize}
+
+    \textbf{Registros:}
+
+    \begin{table}[H]
+    \centering
+    \begin{tabular}{@{}cll@{}}
+    \toprule
+    \textbf{Número} & \textbf{Nombre} & \textbf{Uso} \\
+    \midrule
+    x0 & zero & Siempre 0 \\
+    x1 & ra & Dirección de retorno \\
+    x2 & sp & Puntero de pila \\
+    x3 & gp & Puntero global \\
+    x4 & tp & Puntero de hilo \\
+    x5-x7 & t0-t2 & Registros temporales \\
+    x8 & s0/fp & Registro de marco \\
+    x9 & s1 & Registro guardado \\
+    x10-x17 & a0-a7 & Argumentos y valores de retorno \\
+    x18-x27 & s2-s11 & Registros guardados \\
+    x28-x31 & t3-t6 & Registros temporales \\
+    \bottomrule
+    \end{tabular}
+    \end{table}
+
+    \nota{RISC-V ha ganado popularidad en la industria debido a su flexibilidad, eficiencia y el hecho de ser una alternativa abierta a otras arquitecturas propietarias como ARM e x86.}
+\end{conceptbox}
+
+\subsubsection{Tipos de instrucciones en RISC-V}
+
+RISC V(RISC32) tiene un conjunto de instrucciones que se dividen en cuatro categorías principales (R, I, S, U), donde R son instrucciones de tipo registro, I son instrucciones de tipo inmediato, S son instrucciones de tipo almacenamiento y U son instrucciones de tipo superior, tambien existen dos variantes (B, J), donde B son instrucciones de tipo bifurcación y J son instrucciones de tipo salto. Todas posen 32 bits de longitud y se codifican de manera simple, lo que facilita la implementación en hardware. Además, RISC V permite la adición de extensiones personalizadas, lo que lo hace flexible y adaptable a diferentes aplicaciones \cite{RISCVISA}.
+
+A continuación se muestra la codificación binaria de ejemplo para cada tipo de instrucción en RISC V(RISC32):
+
+% Tabla para formato R-Type
+\begin{table}[h!]
+\centering
+\caption{Formato de instrucción R-Type}
+\label{tab:rtype}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{31-25} & \textbf{24-20} & \textbf{19-15} & \textbf{14-12} & \textbf{11-7} & \textbf{6-0} \\
+\hline
+\textbf{funct7} & \textbf{rs2} & \textbf{rs1} & \textbf{funct3} & \textbf{rd} & \textbf{opcode} \\
+\hline
+7 bits & 5 bits & 5 bits & 3 bits & 5 bits & 7 bits \\
+\hline
+\end{tabular}
+\end{table}
+
+% Tabla para formato I-Type
+\begin{table}[h!]
+\centering
+\caption{Formato de instrucción I-Type}
+\label{tab:itype}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{31-20} & \textbf{19-15} & \textbf{14-12} & \textbf{11-7} & \textbf{6-0} \\
+\hline
+\textbf{imm[11:0]} & \textbf{rs1} & \textbf{funct3} & \textbf{rd} & \textbf{opcode} \\
+\hline
+12 bits & 5 bits & 3 bits & 5 bits & 7 bits \\
+\hline
+\end{tabular}
+\end{table}
+
+% Tabla para formato S-Type
+\begin{table}[h!]
+\centering
+\caption{Formato de instrucción S-Type}
+\label{tab:stype}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{31-25} & \textbf{24-20} & \textbf{19-15} & \textbf{14-12} & \textbf{11-7} & \textbf{6-0} \\
+\hline
+\textbf{imm[11:5]} & \textbf{rs2} & \textbf{rs1} & \textbf{funct3} & \textbf{imm[4:0]} & \textbf{opcode} \\
+\hline
+7 bits & 5 bits & 5 bits & 3 bits & 5 bits & 7 bits \\
+\hline
+\end{tabular}
+\end{table}
+
+La instrucción tipo B se utiliza para realizar operaciones de bifurcación (branching) en RISC V(RISC32). Esta en una variacion de la instrucción tipo S, ya que la tipo B usa el mismo formato de codificación, pero con campos de inmediato diferentes.
+
+% Tabla para formato B-Type
+\begin{table}[h!]
+\centering
+\caption{Formato de instrucción B-Type}
+\label{tab:btype}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{31-25} & \textbf{24-20} & \textbf{19-15} & \textbf{14-12} & \textbf{11-7} & \textbf{6-0} \\
+\hline
+\textbf{imm[12|10:5]} & \textbf{rs2} & \textbf{rs1} & \textbf{funct3} & \textbf{imm[4:1|11]} & \textbf{opcode} \\
+\hline
+7 bits & 5 bits & 5 bits & 3 bits & 5 bits & 7 bits \\
+\hline
+\end{tabular}
+\end{table}
+
+% Tabla para formato U-Type
+\begin{table}[h!]
+\centering
+\caption{Formato de instrucción U-Type}
+\label{tab:utype}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{31-12} & \textbf{11-7} & \textbf{6-0} \\
+\hline
+\textbf{imm[31:12]} & \textbf{rd} & \textbf{opcode} \\
+\hline
+20 bits & 5 bits & 7 bits \\
+\hline
+\end{tabular}
+\end{table}
+
+La instrucción tipo J se utiliza para realizar saltos incondicionales en RISC V(RISC32). Esta es una variacion de la instrucción tipo U, ya que la tipo J utiliza un campo inmediato más amplio para permitir saltos a direcciones más lejanas.
+
+% Tabla para formato J-Type
+\begin{table}[h!]
+\centering
+\caption{Formato de instrucción J-Type}
+\label{tab:jtype}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{31-12} & \textbf{11-7} & \textbf{6-0} \\
+\hline
+\textbf{imm[20|10:1|11|19:12]} & \textbf{rd} & \textbf{opcode} \\
+\hline
+20 bits & 5 bits & 7 bits \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Paralelismo}
+
+El pipeline es una técnica utilizada en la arquitectura de computadores para mejorar el rendimiento del procesador al permitir la ejecución simultánea de múltiples tareas. 
+
+\subsection{Paralelismo a nivel de instrucciones (ILP)}
+
+El paralelismo a nivel de instrucciones (ILP) se refiere a la capacidad de un procesador para ejecutar múltiples instrucciones simultáneamente. Existen varias técnicas para lograr ILP, incluyendo:
+
+\begin{itemize}
+    \item \textbf{Pipelining:} Divide la ejecución de instrucciones en etapas, permitiendo que varias instrucciones se procesen al mismo tiempo en diferentes etapas.
+    \item \textbf{Ejecucion fuera de orden (Out-of-Order Execution):} Permite que las instrucciones se ejecuten en un orden diferente al que fueron programadas, aprovechando los recursos del procesador de manera más eficiente.
+    \item \textbf{VLIW (Very Long Instruction Word):} Agrupa múltiples operaciones en una sola instrucción larga, que puede ser ejecutada en paralelo.
+    \item \textbf{Superscalar:} Utiliza múltiples unidades de ejecución para ejecutar varias instrucciones en paralelo.
+\end{itemize}
+
+\subsubsection{Bloque basico}
+
+Un bloque básico es una secuencia de instrucciones que se ejecutan de manera lineal, sin saltos ni bifurcaciones. En el contexto del pipeline, los bloques básicos son importantes porque permiten una mejor predicción de la ejecución y optimización del rendimiento.
+
+\subsubsection{Tiempo de ejecución en el peor caso (WCET)}
+
+El tiempo de ejecución en el peor caso (WCET) es una medida crítica en sistemas de tiempo real y sistemas embebidos, ya que garantiza que las tareas se completen dentro de un límite de tiempo específico. El WCET se determina mediante análisis estático y dinámico, y es esencial para la planificación y asignación de recursos en sistemas con restricciones de tiempo.
+
+\begin{formulabox}
+\textbf{Cálculo del WCET:}
+\begin{equation}
+    \formula{WCET = \sum (C_i \times x_i)}
+\end{equation}
+Donde:
+\begin{itemize}
+    \item $C_i$ = Tiempo de ejecución de la instrucción $i$
+    \item $x_i$ = Número de veces que la instrucción $i$ se ejecuta en el peor caso
+\end{itemize}
+\end{formulabox}
+
+\subsection{Pipeline}
+El pipeline es una técnica utilizada en la arquitectura de computadores para mejorar el rendimiento del procesador al permitir la ejecución simultánea de múltiples tareas. En un procesador con pipeline, la ejecución de una instrucción se divide en varias etapas, y cada etapa puede procesar una instrucción diferente al mismo tiempo.
+
+\begin{conceptbox}
+\textbf{Características del Pipeline:}
+\begin{itemize}
+    \item Todas las instrucciones pasan por las mismas etapas.
+    \item No comparten recursos entre etapas.
+    \item Tiempo de propagación uniforme.
+    \item Instrucciones independientes.
+\end{itemize}
+
+\textbf{Etapas comunes del Pipeline:}
+
+\begin{itemize}
+    \item \textbf{IF (Instruction Fetch):} Recupera la instrucción de la memoria.
+    \item \textbf{ID (Instruction Decode):} Decodifica la instrucción y lee los operandos de los registros.
+    \item \textbf{EX (Execute):} Realiza la operación aritmética o lógica.
+    \item \textbf{MEM (Memory Access):} Accede a la memoria si es necesario (carga o almacenamiento).
+    \item \textbf{WB (Write Back):} Escribe el resultado de vuelta en el registro.
+\end{itemize}
+
+\end{conceptbox}
+
+\subsubsection{Ganancia de desempeño}
+
+\begin{formulabox}
+\textbf{Cálculo de la ganancia de desempeño:}
+\begin{equation}
+    \formula{Speedup = \frac{T_{non-pipelined}}{T_{pipelined}}}
+\end{equation}
+Donde:
+\begin{itemize}
+    \item $T_{non-pipelined}$ = Tiempo de ejecución sin pipeline
+    \item $T_{pipelined}$ = Tiempo de ejecución con pipeline
+\end{itemize}
+\end{formulabox}
+
+\subsubsection{Ventajas y desventajas del Pipeline}
+
+\begin{itemize}
+    \item \textbf{Ventajas:}
+    \begin{itemize}
+        \item Aumento del rendimiento del procesador.
+        \item Brinda determinismo en la ejecución.
+    \end{itemize}
+    \item \textbf{Desventajas:}
+    \begin{itemize}
+        \item Etapas lentas limitan la velocidad del reloj.
+        \item Mayor complejidad en el diseño del procesador.
+        \item Latencia mayor para la ejecución de una sola instrucción.
+        \item Problemas de dependencias entre instrucciones (data hazards).
+    \end{itemize}
+
+\end{itemize}
+
+\
+
 % ================================
 % PLANTILLA DE CONTENIDO
 % ================================
@@ -1309,22 +1601,10 @@ Mantenibilidad & $M(t) = e^{-\mu t}$ & N/A \\
 Disponibilidad & $A = \frac{MTTF}{MTTF + MTTR}$ & N/A \\
 Ley de Amdahl & $Speedup_{overall} = \frac{1}{(1 - Fraction_{enhanced}) + \frac{Fraction_{enhanced}}{Speedup_{enhanced}}}$ & N/A \\
 Aliniamiento & $Address \mod Size = 0$ & N/A \\
-Segunda Ley de Newton & $F = ma$ & N (Newtons) \\
-Energía-Masa & $E = mc^2$ & J (Joules) \\
-Ley de Ohm & $V = IR$ & V (Voltios) \\
-Potencia & $P = \frac{V^2}{R}$ & W (Watts) \\
+Tiempo de ejecución en el peor caso (WCET) & $WCET = \sum (C_i \times x_i)$ & Tiempo \\
 \bottomrule
 \end{tabular}
 \end{table}
-
-\section{Glosario de Términos}
-
-\begin{description}
-    \item[Término 1] Definición completa del primer término importante.
-    \item[Término 2] Definición del segundo término relevante.
-    \item[Término 3] Otra definición necesaria para el examen.
-\end{description}
-
 % ================================
 % BIBLIOGRAFÍA
 % ================================
