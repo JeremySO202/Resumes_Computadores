@@ -679,6 +679,167 @@ Instrumento que compara varios sistemas bajo las mismas condiciones (aplicacione
     \item MLPerf: Machine Learning.
 \end{itemize}
     
+\section{Formas de Organización de Computadores}
+
+\subsection{Arquitectura de Von Neumann}
+
+Computador basado en programas almacenados(store-program computer), ideada por John von Neumann en 1946.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.45\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{imagenes/FormasOrganizacion/VonNeumann.png}
+    \caption{Arquitectura de Von Neumann}
+    \label{fig:von_neumann}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.45\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{imagenes/FormasOrganizacion/Fetch.png}
+    \caption{Ciclo Fetch}
+    \label{fig:fetch}
+\end{subfigure}
+\caption{Arquitectura y ciclo de Von Neumann}
+\label{fig:arquitectura_von_neumann}
+\end{figure}
+
+\begin{conceptbox}
+    \textbf{Conformado de 4 componentes principales:}
+
+    \begin{itemize}
+        \item Unidad Aritmético-Lógica (CA): Realiza operaciones aritméticas y lógicas.
+        \item Unidad de Control de Programa (CC): Dirige el funcionamiento del computador, interpreta instrucciones.
+        \item Memoria: Almacena datos e instrucciones.
+        \item Dispositivos de Entrada/Salida (I/O): Permiten la comunicación con el exterior.
+    \end{itemize}
+
+    \textbf{Principales características:}
+    \begin{itemize}
+        \item Almacena programas en memoria junto con los datos.
+        \item Informacion representada en mediante direcciones de memoria.
+        \item Ejecucion secuencial de instrucciones.
+        \item Ciclo de instruccion: Fetch, Decode, Execute, Store.
+    \end{itemize}
+
+    \nota{El computador de Von Neumann utiliza una única memoria para almacenar tanto datos como instrucciones, lo que puede llevar a un cuello de botella conocido como el "cuello de botella de Von Neumann".}
+\end{conceptbox}
+
+\subsection{Arquitectura Harvard}
+
+La arquitectura Harvard es un diseño de computador que separa físicamente la memoria y las vías de datos para instrucciones y datos, permitiendo accesos simultáneos a ambos, nace de la necesidad del uso del pipeline y sus limitaciones con la arquitectura de Von Neumann.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{imagenes/FormasOrganizacion/Harvard.png}
+\caption{Arquitectura de Harvard}
+\label{fig:harvard}
+\end{figure}
+
+
+\begin{conceptbox}
+
+    \textbf{Conformado de 5 componentes principales:}
+    \begin{itemize}
+        \item Unidad Aritmético-Lógica (CA): Realiza operaciones aritméticas y lógicas.
+        \item Unidad de Control de Programa (CC): Dirige el funcionamiento del computador, interpreta instrucciones.
+        \item Memoria de Instrucciones: Almacena las instrucciones del programa.
+        \item Memoria de Datos: Almacena los datos que el programa utiliza.
+        \item Dispositivos de Entrada/Salida (I/O): Permiten la comunicación con el exterior.
+    \end{itemize}
+
+    \textbf{Principales características:}
+    \begin{itemize}
+        \item Memorias separadas para instrucciones y datos.
+        \item Vías de datos independientes para instrucciones y datos, permite acceso simultáneos.
+        \item Mayor complejidad en el diseño del hardware.
+        \item Mayor consumo de energía y mayor espacio debido a las memorias separadas físicamente.
+    \end{itemize}
+\end{conceptbox}
+
+\subsection{Harvard Modificada}
+
+La arquitectura Harvard modificada es una variante de la arquitectura Harvard que permite cierta flexibilidad en el acceso a las memorias de instrucciones y datos. En esta arquitectura, aunque las memorias son físicamente separadas, el procesador puede acceder a ambas memorias para leer o escribir datos, lo que no es posible en la arquitectura Harvard pura.
+
+\begin{conceptbox}
+    \textbf{Principales características:}
+    \begin{itemize}
+        \item Memorias separadas para instrucciones y datos, pero con acceso cruzado permitido.
+        \item Rutas separadas para instrucciones y datos, pero único espacio de direccionamiento.
+        \item Mayor flexibilidad en el manejo de datos e instrucciones.
+        \item Utiliza memoria caché de CPU para separar datos e instrucciones, una unica memoria principal.
+        \item Se comporta como Von Neumann a nivel de memoria principal, pero como Harvard a nivel de caché.
+    \end{itemize}
+
+    \nota{La arquitectura Harvard modificada es común en muchos procesadores modernos, ya que combina las ventajas de ambas arquitecturas, permitiendo un acceso más eficiente a las instrucciones y datos mientras mantiene una estructura de memoria más simple.}
+
+\end{conceptbox}
+
+\subsection{Complex Instruction Set Computer (CISC)}
+
+Arquitectura de computador que utiliza un conjunto de instrucciones complejo, con instrucciones que pueden realizar múltiples operaciones en una sola instrucción. Ejemplos: x86, VAX.
+
+\begin{conceptbox}
+    \textbf{Principales características:}
+    \begin{itemize}
+        \item Instrucciones complejas que pueden realizar múltiples y complicadas operaciones.
+        \item Facil de programar, ya que las instrucciones son más cercanas a las operaciones de alto nivel.
+        \item Multiples modos de direccionamiento.
+        \item Instrucciones de longitud y formato variable.
+        \item Tiempo de duracion de instrucción variable.
+        \item Pocos registros de propósito general.
+        \item Decodificación de instrucciones compleja, lo que lleva a un hardware más complicado.
+    \end{itemize}
+
+    \textbf{Ventajas:}
+    \begin{itemize}
+        \item Facil de programar.
+        \item Multiples modos de direccionamiento simplifican las tareas de programación.
+        \item Reducción del número de instrucciones por programa.
+    \end{itemize}
+
+    \textbf{Desventajas:}
+    \begin{itemize}
+        \item El tamaño del conjunto de instrucciones puede llevar a un diseño de hardware más complicado.
+        \item Gran cantidad de instrucciones raramente usadas.
+    \end{itemize}
+
+    \nota{La arquitectura CISC fue diseñada para minimizar el número de instrucciones por programa, lo que era beneficioso en los primeros días de la computación cuando la memoria era limitada y costosa. Sin embargo, la complejidad del conjunto de instrucciones puede llevar a un diseño de hardware más complicado y menos eficiente en términos de velocidad.}
+\end{conceptbox}
+
+\subsection{Reduced Instruction Set Computer (RISC)}
+
+Arquitectura de computador que utiliza un conjunto de instrucciones reducido y simplificado, con instrucciones que generalmente realizan una sola operación. Ejemplos: ARM, MIPS, SPARC.
+
+\begin{conceptbox}
+    \textbf{Principales características:}
+    \begin{itemize}
+        \item Enfoque moderno: DSP's, CPU's para sistemas embebidos.
+        \item Compuesto de pocas instrucciones.
+        \item Dificultad para programar, ya que las instrucciones son más básicas.
+        \item Pocos modos de direccionamiento.
+        \item Instrucciones de longitud fija.
+        \item Tiempo de duracion de instrucción uniforme.
+        \item Muchos registros de propósito general.
+        \item Decodificación de instrucciones simple, lo que lleva a un hardware más eficiente.
+        \item Funcionalidades complejas son implemetadas por hardware.
+    \end{itemize}
+
+    \textbf{Ventajas:}
+    \begin{itemize}
+        \item Instrucciones de tiempo y tamano uniforme, hardware más simple.
+        \item Mejor aprovechamiento del hardware.
+        \item Permite Pipiline.
+    \end{itemize}
+
+    \textbf{Desventajas:}
+    \begin{itemize}
+        \item Codigo más largo, ya que se requieren más instrucciones para realizar tareas complejas.
+        \item Carga pesada de software.
+    \end{itemize}
+
+    \nota{La arquitectura RISC fue diseñada para maximizar la eficiencia del hardware y permitir ciclos de reloj más rápidos. Aunque puede requerir más instrucciones para realizar tareas complejas, la simplicidad del conjunto de instrucciones permite un diseño de hardware más eficiente y un mejor rendimiento en muchos casos.}
+\end{conceptbox}
 
 \section{Conceptos Fundamentales}
 
