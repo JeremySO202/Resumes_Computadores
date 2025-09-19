@@ -1368,7 +1368,149 @@ Donde:
 
 \end{itemize}
 
-\
+\section{Dependencias y Riesgos del Pipeline}
+
+
+Las dependencias y riesgos en el pipeline son situaciones que pueden afectar el rendimiento y la eficiencia de la ejecución de instrucciones en un procesador con pipeline. Estas situaciones pueden causar retrasos y reducir la ganancia de desempeño esperada del pipeline.
+
+\subsection{Dependencias}
+
+Las dependencias son relaciones entre instrucciones que pueden afectar su ejecución en un pipeline. Existen tres tipos principales de dependencias:
+
+\subsubsection{Dependencias de Datos}
+
+Estas surgen cuando una instrucción depende del resultado de una instrucción anterior. Por ejemplo, si una instrucción necesita el valor de un registro que aún no ha sido actualizado por una instrucción previa, se produce una dependencia de datos.
+
+\begin{conceptbox}
+\textbf{Al tener este tipo de dependencia, hay que tomar en cuenta}
+\begin{itemize}
+    \item La \importante{posibilidad} de un riesgo.
+    \item El orden en que se ejecutan las instrucciones (OoOE).
+    \item Limite maximo de paralelismo que puede ser explotado.
+\end{itemize}
+\textbf{Posibles soluciones:}
+\begin{itemize}
+    \item Mantener la dependencia pero evitar el riesgo.
+    \item Reordenar las instrucciones para evitar la dependencia.
+\end{itemize}
+\end{conceptbox}
+
+\subsubsection{Dependencias de Nombre}
+
+Estas surgen cuando dos instrucciones utilizan el mismo nombre de registro o memoria, lo que puede causar conflictos si una instrucción escribe en un registro que otra instrucción está leyendo.
+
+\begin{conceptbox}
+\textbf{Esta se puede presentar de dos maneras:}
+
+\begin{itemize}
+    \item \textbf{Antidependencia:} Una instrucción escribe en un registro que una instrucción posterior lee.
+    \item \textbf{Dependencia de salida:} Dos instrucciones escriben en el mismo registro.
+\end{itemize}
+
+\textbf{Solución de dependencias de nombre}
+
+\begin{itemize}
+    \item Calendarizacion dinamica de instrucciones. Implementado en hardware (RRU: register renaming unit)
+    \item Calendarizacion estatica de instrucciones. Implementado en software (compilador)
+\end{itemize}
+
+\nota{Estas dependencias no representan un riesgo real, ya que no afectan el flujo de datos entre instrucciones.}
+
+\end{conceptbox}
+
+\subsubsection{Dependencias de Control}
+
+Estas surgen cuando una instrucción de control (como una rama o salto) afecta el flujo de ejecución del programa. Si una instrucción depende de la dirección de una instrucción anterior que aún no ha sido resuelta, se produce una dependencia de control.
+
+\begin{conceptbox}
+\textbf{Implicaciones de las dependencias de control:}
+\begin{itemize}
+    \item Una instruccion dependiente de no puede ser movida antes de la instruccion de la que depende.
+    \item Una instruccion que NO es dependiente no puede ser movida justo despues del salto.
+\end{itemize}
+\end{conceptbox}
+
+
+\subsection{Riesgos (Hazards)}
+
+Los riesgos son situaciones que pueden causar retrasos en la ejecución de instrucciones en un pipeline. Existen tres tipos principales de riesgos:
+
+\begin{itemize}
+    \item \textbf{Riesgos Estructurales:} Ocurren cuando dos o más instrucciones requieren el mismo recurso al mismo tiempo, lo que puede causar conflictos y retrasos en la ejecución.
+    \item \textbf{Riesgos de Control:} Ocurren cuando una instrucción de control (como una rama o salto) afecta el flujo de ejecución del programa, lo que puede causar que las instrucciones siguientes se ejecuten incorrectamente si la predicción de la rama es incorrecta.
+    \item \textbf{Riesgos de Datos:} Ocurren cuando una instrucción depende de los resultados de otra que aún no ha finalizado. Estos riesgos pueden causar retrasos en la ejecución y afectar el rendimiento del pipeline.
+\end{itemize}
+
+\nota{Existen los stalls (burbujas) que son ciclos de reloj adicionales insertados en el pipeline para resolver riesgos.}
+
+\subsection{Riesgos Estructurales}
+
+Los riesgos estructurales ocurren cuando dos o más instrucciones requieren el mismo recurso al mismo tiempo, lo que puede causar conflictos y retrasos en la ejecución. Estos riesgos pueden ser mitigados mediante la duplicación de recursos o la reordenación de instrucciones.
+
+\subsubsection{Posibles soluciones}
+
+\begin{itemize}
+    \item \textbf{Duplicación de recursos:} Añadir más unidades funcionales para evitar conflictos.
+    \begin{itemize}
+        \item Solución costosa en términos de área y potencia.
+        \item No disminuye la latencia de una sola instrucción.
+    \end{itemize}
+    \item \textbf{Reordenación de instrucciones:} Cambiar el orden de las instrucciones para minimizar el uso simultáneo de recursos.
+    \begin{itemize}
+        \item Requiere análisis de dependencias.
+        \item Puede aumentar la complejidad del compilador.
+    \end{itemize}
+    \item \textbf{Stalls (burbujas):} Insertar ciclos de reloj adicionales para resolver conflictos.
+    \begin{itemize}
+        \item Reduce el rendimiento del pipeline.
+        \item Fácil de implementar.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Riesgos de Control}
+
+Los riesgos de control ocurren cuando una instrucción de control (como una rama o salto) afecta el flujo de ejecución del programa, lo que puede causar que las instrucciones siguientes se ejecuten incorrectamente si la predicción de la rama es incorrecta. Estos riesgos pueden ser mitigados mediante técnicas de predicción de ramas y reordenación de instrucciones.
+
+\subsubsection{Posibles soluciones}
+
+\begin{itemize}
+    \item Stall de un ciclo. Despues de cada salto se realiza son IF.
+    \item Prediccion de saltos. Se intenta predecir si se tomara o no el salto, si la predicción falla se debe vaciar(flush) el pipeline.
+\end{itemize}
+
+
+\subsection{Riesgos de Datos}
+Los riesgos de datos se producen cuando una instrucción depende de los resultados de otra que aún no ha finalizado. Estos riesgos pueden causar retrasos en la ejecución y afectar el rendimiento del pipeline.
+
+\subsubsection{Posibles soluciones}
+
+\begin{itemize}
+    \item \textbf{Stalls (burbujas):} Insertar ciclos de reloj adicionales para esperar a que la instrucción dependiente finalice.
+    \begin{itemize}
+        \item Reduce el rendimiento del pipeline.
+        \item Fácil de implementar.
+    \end{itemize}
+    \item \textbf{Reordenación de instrucciones:} Cambiar el orden de las instrucciones para minimizar las dependencias de datos.
+    \begin{itemize}
+        \item Requiere análisis de dependencias.
+        \item Puede aumentar la complejidad del compilador.
+    \end{itemize}
+    \item \textbf{Forwarding (adelantamiento):} Utilizar los resultados intermedios directamente desde las etapas del pipeline sin esperar a que se escriban en los registros.
+    \begin{itemize}
+        \item Mejora el rendimiento al reducir los stalls.
+        \item Requiere lógica adicional en el hardware del procesador.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Tipos de riesgos de datos}
+
+\begin{conceptbox}
+\textbf{Read After Write (RAW):} Ocurre cuando una instrucción necesita leer un operando que una instrucción anterior aún no ha escrito. Este es el riesgo de datos más común y puede ser mitigado mediante técnicas como el forwarding o la reordenación de instrucciones.
+\textbf{Write After Read (WAR):} Ocurre cuando una instrucción necesita escribir en un operando que una instrucción anterior aún no ha leído. Este riesgo puede ser mitigado mediante la reordenación de instrucciones o el uso de registros renombrados.
+\textbf{Write After Write (WAW):} Ocurre cuando dos instrucciones necesitan escribir en el mismo operando. Este riesgo puede ser mitigado mediante la reordenación de instrucciones o el uso de registros renombrados.
+\end{conceptbox}
+
+
 
 % ================================
 % PLANTILLA DE CONTENIDO
