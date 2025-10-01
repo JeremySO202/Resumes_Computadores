@@ -1,0 +1,503 @@
+\documentclass[11pt,a4paper]{article}
+
+% ================================
+% PAQUETES NECESARIOS
+% ================================
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows,positioning,calc}
+\usepackage{framed}
+\usepackage{mdframed}
+
+% ================================
+% CONFIGURACIÓN DE HYPERREF
+% ================================
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    citecolor=red,
+    pdftitle={Arquitectura de Computadores I - Resumen para Examen II},
+    pdfauthor={Jeremy Serracin Oporta},
+}
+
+% ================================
+% CONFIGURACIÓN DE ENCABEZADOS
+% ================================
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textbf{Resumen - Arquitectura de Computadores I}}
+\fancyhead[R]{\textbf{Examen II}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% ================================
+% CONFIGURACIÓN DE TÍTULOS
+% ================================
+\titleformat{\section}
+{\color{blue}\large\bfseries}
+{\thesection}{1em}{}
+[\color{blue}\hrule]
+
+\titleformat{\subsection}
+{\color{darkblue}\normalsize\bfseries}
+{\thesubsection}{1em}{}
+
+% ================================
+% COLORES PERSONALIZADOS
+% ================================
+\definecolor{darkblue}{RGB}{0,51,102}
+\definecolor{lightgray}{RGB}{240,240,240}
+\definecolor{darkgreen}{RGB}{0,102,51}
+
+% ================================
+% ENTORNOS PERSONALIZADOS
+% ================================
+% Caja para conceptos importantes
+\newmdenv[
+    backgroundcolor=lightgray,
+    linecolor=blue,
+    linewidth=2pt,
+    frametitle=Concepto Importante,
+    frametitlebackgroundcolor=blue!20,
+    frametitlerule=true,
+    frametitlefont=\bfseries\color{darkblue}
+]{conceptbox}
+
+% Caja para fórmulas importantes
+\newmdenv[
+    backgroundcolor=yellow!10,
+    linecolor=orange,
+    linewidth=2pt,
+    frametitle=Fórmula Clave,
+    frametitlebackgroundcolor=orange!20,
+    frametitlerule=true,
+    frametitlefont=\bfseries\color{red}
+]{formulabox}
+
+% Caja para ejemplos
+\newmdenv[
+    backgroundcolor=green!5,
+    linecolor=darkgreen,
+    linewidth=2pt,
+    frametitle=Ejemplo,
+    frametitlebackgroundcolor=green!20,
+    frametitlerule=true,
+    frametitlefont=\bfseries\color{darkgreen}
+]{examplebox}
+
+% ================================
+% CONFIGURACIÓN DE LISTINGS (CÓDIGO)
+% ================================
+\lstset{
+    basicstyle=\ttfamily\small,
+    backgroundcolor=\color{lightgray},
+    frame=single,
+    breaklines=true,
+    showstringspaces=false,
+    numbers=left,
+    numberstyle=\tiny,
+    commentstyle=\color{green!60!black},
+    keywordstyle=\color{blue}\bfseries,
+    stringstyle=\color{red}
+}
+
+% ================================
+% COMANDOS PERSONALIZADOS
+% ================================
+\newcommand{\importante}[1]{\textbf{\color{red}#1}}
+\newcommand{\definicion}[1]{\textbf{\color{darkblue}#1}}
+\newcommand{\formula}[1]{\boxed{#1}}
+\newcommand{\nota}[1]{\textit{\color{gray}Nota: #1}}
+
+% ================================
+% INFORMACIÓN DEL DOCUMENTO
+% ================================
+\title{
+    \vspace{-2cm}
+    \Huge\textbf{Resumen para Examen} \\
+    \vspace{0.5cm}
+    \Large Arquitectura de Computadores I \\
+    \vspace{0.3cm}
+    \large Examen II - II Semestre 2025
+}
+\author{
+    \textbf{Estudiante:} Jeremy Serracin Oporta \\
+}
+\date{Ultima actualización: \today}
+
+\begin{document}
+
+% ================================
+% PORTADA
+% ================================
+\maketitle
+\thispagestyle{empty}
+
+
+\newpage
+
+% ================================
+% ÍNDICE
+% ================================
+\tableofcontents
+\newpage
+
+% ================================
+% CONTENIDO PRINCIPAL
+% ================================
+
+\section{Procesadores Superescalares}
+
+Antes de empezar a estudiar los procesadores superescalares, es importante entender algunos conceptos clave:
+
+\begin{conceptbox}
+    \textbf{Procesador escalar:} Un procesador que puede ejecutar una instrucción por ciclo de reloj.
+    \begin{itemize}
+        \item Es un pipeline simple. Ejecuta una instrucción a la vez. Pero puede tener varias etapas.
+        \item Todas las instrucciones pasan por las mismas etapas.
+        \item Limitaciones
+        \begin{itemize}
+            \item El throughput es limitado por la cantidad de instrucciones que se pueden ejecutar en paralelo (IPC), el cual esta forzado a 1.
+            \item La unificacion de todos los tipos de intrucciones en un solo pipeline genera un diseño ineficiente.
+            \item El uso de stalls para manejar hazards reduce el rendimiento, debido a burbujas inecesarias en el pipeline.
+        \end{itemize}
+    \end{itemize}
+\end{conceptbox}
+
+\subsection{Pasar de Escalar a Superescalar}
+
+Para mejorar el rendimiento de los procesadores, se introducen los procesadores superescalares, que permiten la ejecución de múltiples instrucciones en paralelo. Esto se logra mediante la implementación de pipelines paralelos y unidades funcionales adicionales. Estos también se implementan con pipelines diversificados, que permiten que diferentes tipos de instrucciones se procesen en diferentes pipelines optimizados para esas instrucciones. Finalmente, se implementan como un pipeline dinámico, que permite la ejecución fuera de orden y la reordenación de instrucciones para maximizar el uso de las unidades funcionales.
+
+\subsubsection{Pipelines Paralelos}
+
+Se sabe que un pipeline permite la ejecucion de varias instrucciones en paralelo, esto se puede lograr de dos maneras, mediante paralelismo temporal, el cual solo divide el proceso en distintas etapas, y el paralelismo espacial, el cual permite que varias instrucciones se ejecuten en paralelo en distintas unidades funcionales. El paralelismo espacial es la base de los procesadores superescalares. Por lo que partimos de la idea de unir estas dos formas de paralelismo, para lograr un mayor rendimiento.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{imagenes/Superescalar/ParallelPipe.png}
+\caption{Pipelines paralelos}
+\label{fig:parallelpipe}
+\end{figure}
+
+
+La figura \ref{fig:parallelpipe} muestra un ejemplo de distintos pipelines, (a) sin pipeline, (b) con pipeline temporal, (c) con pipeline espacial y (d) con pipeline temporal y espacial. Se puede observar que el uso de pipelines permite una mayor eficiencia en la ejecución de instrucciones aumentando el throughput, lo cual soluciona el problema del IPC limitado a 1 en los procesadores escalares.
+
+\subsubsection{Pipelines Diversificados}
+En un procesador superescalar, no todas las instrucciones son iguales, por lo que no todas las instrucciones deben pasar por las mismas etapas del pipeline. Por ejemplo, una instrucción de suma es mucho más simple que una instrucción de multiplicación o una instrucción de acceso a memoria. Por lo que se pueden crear pipelines especializados para cada tipo de instrucción, optimizando el rendimiento del procesador.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{imagenes/Superescalar/DiversifiedPipe.png}
+\caption{Pipelines diversificados}
+\label{fig:diversifiedpipe}
+\end{figure}
+
+La figura \ref{fig:diversifiedpipe} muestra un ejemplo de pipelines diversificados, donde cada tipo de instrucción tiene su propio pipeline optimizado. Esto permite que las instrucciones se procesen de manera más eficiente, ya que cada pipeline está diseñado para manejar un conjunto específico de instrucciones. Esto mejora el diseño del procesador, ya que cada pipeline puede ser optimizado para su conjunto de instrucciones, en lugar de tener un solo pipeline que debe manejar todas las instrucciones, mejorando a su vez el segundo problema de los procesadores escalares.
+
+\subsubsection{Pipelines Dinámicos}
+El tercer paso para mejorar el rendimiento de los procesadores superescalares es implementar un pipeline dinámico, que permita la ejecución fuera de orden y la reordenación de instrucciones. Esto se logra mediante el uso de buffers y tablas de reordenación, que permiten que las instrucciones se ejecuten en el orden más eficiente posible, en lugar del orden en que fueron emitidas. Esto permite que las instrucciones que no dependen de otras instrucciones puedan ejecutarse en paralelo, mejorando el rendimiento del procesador.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{imagenes/Superescalar/DynamicPipe.png}
+\caption{Pipelines dinámicos}
+\label{fig:dynamicipipe}
+\end{figure}
+
+La figura \ref{fig:dynamicipipe} muestra un ejemplo de un pipeline dinámico, donde las instrucciones pueden ser reordenadas y ejecutadas fuera de orden. Esto permite que las instrucciones que no dependen de otras instrucciones puedan ejecutarse en paralelo, mejorando el rendimiento del procesador y solucionando el problema de los stalls en los procesadores escalares.
+
+
+% ================================
+% PLANTILLA DE CONTENIDO
+% ================================
+\section{Conceptos Fundamentales}
+
+\begin{conceptbox}
+\textbf{Concepto 1:} [Descripción del concepto principal]
+\begin{itemize}
+    \item Característica 1
+    \item Característica 2
+    \item Característica 3
+\end{itemize}
+\end{conceptbox}
+
+\definicion{Definición importante:} Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+\subsection{Definiciones Clave}
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item \textbf{Término 1:} Definición completa del término.
+    \item \textbf{Término 2:} Otra definición importante.
+    \item \textbf{Término 3:} Más definiciones según sea necesario.
+\end{enumerate}
+
+\section{Fórmulas y Ecuaciones}
+
+\begin{formulabox}
+\textbf{Fórmula Principal:}
+\begin{equation}
+    \formula{E = mc^2}
+    \label{eq:einstein}
+\end{equation}
+
+Donde:
+\begin{itemize}
+    \item $E$ = Energía
+    \item $m$ = Masa
+    \item $c$ = Velocidad de la luz
+\end{itemize}
+\end{formulabox}
+
+\subsection{Otras Fórmulas Importantes}
+
+\begin{align}
+    F &= ma \label{eq:newton} \\
+    V &= IR \label{eq:ohm} \\
+    P &= \frac{V^2}{R} \label{eq:potencia}
+\end{align}
+
+Como se puede observar en la ecuación \ref{eq:einstein}, la relación entre masa y energía es fundamental.
+
+\section{Tablas de Referencia}
+
+\subsection{Tabla Simple}
+
+\begin{table}[H]
+\centering
+\caption{Propiedades de los Materiales}
+\label{tab:materiales}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Material} & \textbf{Densidad} & \textbf{Módulo de Young} & \textbf{Aplicación} \\
+\midrule
+Acero & 7850 kg/m³ & 200 GPa & Construcción \\
+Aluminio & 2700 kg/m³ & 70 GPa & Aeronáutica \\
+Cobre & 8960 kg/m³ & 130 GPa & Electrónica \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Tabla Compleja con Múltiples Columnas}
+
+\begin{table}[H]
+\centering
+\caption{Comparación de Tecnologías}
+\label{tab:tecnologias}
+\begin{tabular}{@{}p{3cm}p{2cm}p{2cm}p{3cm}p{3cm}@{}}
+\toprule
+\textbf{Tecnología} & \textbf{Velocidad} & \textbf{Costo} & \textbf{Ventajas} & \textbf{Desventajas} \\
+\midrule
+\multirow{2}{*}{Tecnología A} & Alta & Medio & Rápida implementación & Requiere mantenimiento \\
+& & & Escalable & Costo operativo alto \\
+\midrule
+Tecnología B & Media & Bajo & Económica & Limitaciones técnicas \\
+& & & Confiable & Velocidad limitada \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Figuras e Imágenes}
+
+\subsection{Imagen Individual}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{imagenes/diagrama1.png}
+\caption{Diagrama del proceso principal}
+\label{fig:diagrama1}
+\end{figure}
+
+\nota{Asegúrate de crear la carpeta 'imagenes/' y colocar tus archivos allí.}
+
+\subsection{Múltiples Imágenes}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.45\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{imagenes/figura1.png}
+    \caption{Proceso A}
+    \label{fig:proceso_a}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.45\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{imagenes/figura2.png}
+    \caption{Proceso B}
+    \label{fig:proceso_b}
+\end{subfigure}
+\caption{Comparación de procesos}
+\label{fig:comparacion}
+\end{figure}
+
+Como se muestra en la Figura \ref{fig:diagrama1}, el proceso sigue una secuencia específica.
+
+\section{Ejemplos Prácticos}
+
+\begin{examplebox}
+\textbf{Ejemplo 1:} Cálculo de la fuerza
+
+Dados los siguientes datos:
+\begin{itemize}
+    \item Masa: $m = 10$ kg
+    \item Aceleración: $a = 9.8$ m/s²
+\end{itemize}
+
+Usando la ecuación \ref{eq:newton}:
+\begin{equation}
+    F = ma = 10 \times 9.8 = 98 \text{ N}
+\end{equation}
+\end{examplebox}
+
+\subsection{Código de Ejemplo}
+
+\begin{lstlisting}[language=Python, caption=Función para calcular la fuerza]
+def calcular_fuerza(masa, aceleracion):
+    """
+    Calcula la fuerza usando la segunda ley de Newton
+    F = ma
+    """
+    fuerza = masa * aceleracion
+    return fuerza
+
+# Ejemplo de uso
+masa = 10  # kg
+aceleracion = 9.8  # m/s2
+resultado = calcular_fuerza(masa, aceleracion)
+print(f"La fuerza es: {resultado} N")
+\end{lstlisting}
+
+\section{Diagramas con TikZ}
+
+\begin{figure}[H]
+\centering
+% Proteger TikZ del babel español
+\shorthandoff{>}\shorthandoff{<}
+\begin{tikzpicture}[scale=1.2]
+    % Nodos
+    \node[draw, rectangle, fill=blue!20] (A) at (0,0) {Entrada};
+    \node[draw, rectangle, fill=green!20] (B) at (3,0) {Proceso};
+    \node[draw, rectangle, fill=red!20] (C) at (6,0) {Salida};
+    
+    % Conexiones
+    \draw[-latex] (A) -- (B) node[midway, above] {Datos};
+    \draw[-latex] (B) -- (C) node[midway, above] {Resultado};
+    
+    % Retroalimentacion
+    \draw[-latex] (C) -- (3,-1.5) -- (B) node[midway, below] {Retroalimentacion};
+\end{tikzpicture}
+\shorthandon{>}\shorthandon{<}
+\caption{Diagrama de flujo del sistema}
+\label{fig:flujo}
+\end{figure}
+
+\section{Resumen Ejecutivo}
+
+\begin{multicols}{2}
+\importante{Puntos clave para recordar:}
+
+\begin{enumerate}
+    \item \textbf{Concepto principal:} Descripción breve
+    \item \textbf{Fórmula esencial:} $E = mc^2$
+    \item \textbf{Aplicación práctica:} Ejemplo real
+    \item \textbf{Limitaciones:} Qué tener en cuenta
+\end{enumerate}
+
+\columnbreak
+
+\textbf{Checklist para el examen:}
+\begin{itemize}[label=$\square$]
+    \item Revisar todas las fórmulas
+    \item Memorizar definiciones clave
+    \item Practicar ejemplos
+    \item Entender conceptos fundamentales
+    \item Repasar tablas de referencia
+\end{itemize}
+\end{multicols}
+
+% ================================
+% APÉNDICES
+% ================================
+
+\newpage
+\appendix
+
+\section{Tabla de Fórmulas de Referencia Rápida}
+
+\begin{table}[H]
+\centering
+\caption{Fórmulas Esenciales}
+\begin{tabular}{@{}p{4cm}p{6cm}p{4cm}@{}}
+\toprule
+\textbf{Nombre} & \textbf{Fórmula} & \textbf{Unidades} \\
+\midrule
+Segunda Ley de Newton & $F = ma$ & N (Newtons) \\
+Energía-Masa & $E = mc^2$ & J (Joules) \\
+Ley de Ohm & $V = IR$ & V (Voltios) \\
+Potencia & $P = \frac{V^2}{R}$ & W (Watts) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Glosario de Términos}
+
+\begin{description}
+    \item[Término 1] Definición completa del primer término importante.
+    \item[Término 2] Definición del segundo término relevante.
+    \item[Término 3] Otra definición necesaria para el examen.
+\end{description}
+
+% ================================
+% BIBLIOGRAFÍA
+% ================================
+
+\newpage
+\section{Referencias}
+
+\begin{thebibliography}{9}
+\bibitem{libro1}
+Autor, A. (2023). 
+\textit{Título del Libro Principal}. 
+Editorial Universitaria, 3ª edición.
+
+\bibitem{articulo1}
+Investigador, B. y Colaborador, C. (2022). 
+"Artículo Relevante sobre el Tema". 
+\textit{Revista Científica}, Vol. 15, pp. 123-145.
+
+\bibitem{web1}
+Organización. (2023). 
+"Recurso Web Importante". 
+Disponible en: \url{https://ejemplo.com/recurso}
+[Consultado: 18 de septiembre de 2025]
+
+\bibitem{manual1}
+Universidad. (2023). 
+\textit{Manual de Laboratorio - [Materia]}. 
+Departamento de [Área], pp. 45-67.
+\end{thebibliography}
+
+\end{document}
