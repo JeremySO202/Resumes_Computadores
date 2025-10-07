@@ -1,0 +1,824 @@
+\documentclass[11pt,a4paper]{article}
+
+% ================================
+% PAQUETES NECESARIOS
+% ================================
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows,positioning,calc}
+\usepackage{framed}
+\usepackage{mdframed}
+
+% ================================
+% CONFIGURACIÓN DE HYPERREF
+% ================================
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    citecolor=red,
+    pdftitle={Analisis de Señales Mixtas - Examen I},
+    pdfauthor={Jeremy Serracin Oporta},
+}
+
+% ================================
+% CONFIGURACIÓN DE ENCABEZADOS
+% ================================
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textbf{Analisis de Señales Mixtas - Examen I}}
+\fancyhead[R]{\textbf{Jeremy Serracin Oporta}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% ================================
+% CONFIGURACIÓN DE TÍTULOS
+% ================================
+\titleformat{\section}
+{\color{blue}\large\bfseries}
+{\thesection}{1em}{}
+[\color{blue}\hrule]
+
+\titleformat{\subsection}
+{\color{darkblue}\normalsize\bfseries}
+{\thesubsection}{1em}{}
+
+% ================================
+% COLORES PERSONALIZADOS
+% ================================
+\definecolor{darkblue}{RGB}{0,51,102}
+\definecolor{lightgray}{RGB}{240,240,240}
+\definecolor{darkgreen}{RGB}{0,102,51}
+
+% ================================
+% ENTORNOS PERSONALIZADOS
+% ================================
+% Caja para conceptos importantes
+\newmdenv[
+    backgroundcolor=lightgray,
+    linecolor=blue,
+    linewidth=2pt,
+    frametitle=Concepto Importante,
+    frametitlebackgroundcolor=blue!20,
+    frametitlerule=true,
+    frametitlefont=\bfseries\color{darkblue}
+]{conceptbox}
+
+% Caja para fórmulas importantes
+\newmdenv[
+    backgroundcolor=yellow!10,
+    linecolor=orange,
+    linewidth=2pt,
+    frametitle=Fórmula Clave,
+    frametitlebackgroundcolor=orange!20,
+    frametitlerule=true,
+    frametitlefont=\bfseries\color{red}
+]{formulabox}
+
+% Caja para ejemplos
+\newmdenv[
+    backgroundcolor=green!5,
+    linecolor=darkgreen,
+    linewidth=2pt,
+    frametitle=Ejemplo,
+    frametitlebackgroundcolor=green!20,
+    frametitlerule=true,
+    frametitlefont=\bfseries\color{darkgreen}
+]{examplebox}
+
+% ================================
+% CONFIGURACIÓN DE LISTINGS (CÓDIGO)
+% ================================
+\lstset{
+    basicstyle=\ttfamily\small,
+    backgroundcolor=\color{lightgray},
+    frame=single,
+    breaklines=true,
+    showstringspaces=false,
+    numbers=left,
+    numberstyle=\tiny,
+    commentstyle=\color{green!60!black},
+    keywordstyle=\color{blue}\bfseries,
+    stringstyle=\color{red}
+}
+
+% ================================
+% COMANDOS PERSONALIZADOS
+% ================================
+\newcommand{\importante}[1]{\textbf{\color{red}#1}}
+\newcommand{\definicion}[1]{\textbf{\color{darkblue}#1}}
+\newcommand{\formula}[1]{\boxed{#1}}
+\newcommand{\nota}[1]{\textit{\color{gray}Nota: #1}}
+
+% ================================
+% INFORMACIÓN DEL DOCUMENTO
+% ================================
+\title{
+    \vspace{-2cm}
+    \Huge\textbf{Resumen para Examen} \\
+    \vspace{0.5cm}
+    \Large [Analisis de Señales Mixtas] \\
+    \vspace{0.3cm}
+    \large Examen I - II Semestre 2025
+}
+\author{
+    \textbf{Estudiante:} [Jeremy Serracin Oporta] \\
+}
+\date{\today}
+
+\begin{document}
+
+% ================================
+% PORTADA
+% ================================
+\maketitle
+\thispagestyle{empty}
+
+\vspace{1cm}
+
+\newpage
+
+% ================================
+% ÍNDICE
+% ================================
+\tableofcontents
+\newpage
+
+% ================================
+% CONTENIDO PRINCIPAL
+% ================================
+
+
+\section{Introducción}
+
+\subsection{Numeros Complejos}
+
+Un número complejo es una combinación de una parte real y una parte imaginaria.
+
+\begin{formulabox}
+\textbf{Forma Rectangular:}
+\begin{equation}
+    \formula{z = a + jb}
+\end{equation}
+\label{eq:num_complejo}
+Donde:
+\begin{itemize}
+    \item $a$ es la parte real
+    \item $b$ es la parte imaginaria
+    \item $j$ es la unidad imaginaria, donde $j^2 = -1$
+\end{itemize}
+\end{formulabox}
+
+
+También se puede representar en forma polar:
+\begin{formulabox}
+\textbf{Forma Polar:}
+\begin{equation}
+    \formula{z = r (\cos \theta + j \sin \theta)}
+\end{equation}
+
+\label{eq:num_complejo_polar}
+
+Donde:
+
+\begin{itemize}
+    \item $r = \sqrt{a^2 + b^2}$ es la magnitud
+    \item $\theta = \tan^{-1}(\frac{b}{a})$ es el ángulo o fase
+\end{itemize}
+\end{formulabox}
+
+O también en forma exponencial:
+\begin{formulabox}
+\textbf{Forma Exponencial:}
+\formula{z = re^{j\theta}}
+\label{eq:num_complejo_exponencial}
+\end{formulabox}
+
+
+\subsection{Operaciones con Números Complejos}
+
+\begin{formulabox}
+\textbf{Suma y Resta:}
+\begin{equation}
+    z_1 + z_2 = (a_1 + a_2) + j(b_1 + b_2)
+\end{equation}
+\begin{equation}
+    z_1 - z_2 = (a_1 - a_2) + j(b_1 - b_2)
+\end{equation}
+\end{formulabox}
+
+\begin{formulabox}
+\textbf{Multiplicación:}
+\begin{equation}
+    z_1 z_2 = (a_1 a_2 - b_1 b_2) + j(a_1 b_2 + a_2 b_1)
+\end{equation} 
+O en forma polar:
+\begin{equation}
+    z_1 z_2 = r_1 r_2 \left[ \cos(\theta_1 + \theta_2) + j \sin(\theta_1 + \theta_2) \right]
+\end{equation}
+\end{formulabox}
+
+\section{Mapeos}
+Una función compleja $f(z)$ mapea un número complejo $z$ a otro número complejo $w$.
+
+\subsection{Mapeo lineal}
+
+\begin{formulabox}
+\textbf{Función Lineal:}
+\formula{f(z) = az + b}
+
+Donde:
+\begin{itemize}
+    \item $a, b \in \mathbb{C}$
+    \item $a$: escala y rota
+    \item $b$: traslada
+\end{itemize}
+
+\end{formulabox}
+
+\begin{examplebox}
+\textbf{Ejemplo:} Mapeo lineal con rotación y traslación
+
+Consideremos la función $f(z) = 2jz + 1 + j$
+
+Para el punto $z = 1 + j$:
+\begin{align*}
+f(z) &= 2j(1 + j) + 1 + j \\
+&= 2j + 2j^2 + 1 + j \\
+&= 2j + 2(-1) + 1 + j \\
+&= 2j - 2 + 1 + j \\
+&= -1 + 3j
+\end{align*}
+
+El factor $2j$ rota el punto $90\deg$ y lo escala por 2, mientras que $(1 + j)$ lo traslada.
+\end{examplebox}
+
+\subsection{Mapeo inverso}
+
+\begin{formulabox}
+\textbf{Mapeo inverso:}
+\begin{equation}
+\formula{w = \frac{1}{z}}
+\label{eq:map_inverso}
+\end{equation}
+\end{formulabox}
+
+\begin{conceptbox}
+\textbf{Propiedades del Mapeo Inverso:}
+\begin{itemize}
+    \item Invierte la magnitud: $|w| = \frac{1}{|z|}$
+    \item Invierte el ángulo: $\arg(w) = -\arg(z)$
+    \item Mapea círculos a círculos y líneas rectas a líneas rectas
+    \begin{itemize}
+        \item Círculo que pasa por el origen se mapea a una línea recta
+        \item Círculo que no pasa por el origen se mapea a otro círculo
+        \item Línea recta que no pasa por el origen se mapea a un círculo que pasa por el origen
+        \item Línea recta que pasa por el origen se mapea a otra línea recta que pasa por el origen
+    \end{itemize}
+    \end{itemize}
+\end{conceptbox}
+
+\begin{examplebox}
+\textbf{Ejemplo:} Mapeo inverso de un número complejo
+
+Consideremos $z = 2 + 2j$ y calculemos $w = \frac{1}{z}$:
+
+\textbf{Método 1 - Forma rectangular:}
+\begin{align*}
+w &= \frac{1}{z} = \frac{1}{2 + 2j} \\
+&= \frac{1}{2 + 2j} \cdot \frac{2 - 2j}{2 - 2j} \\
+&= \frac{2 - 2j}{(2 + 2j)(2 - 2j)} \\
+&= \frac{2 - 2j}{4 + 4} = \frac{2 - 2j}{8} \\
+&= \frac{1}{4} - j\frac{1}{4}
+\end{align*}
+
+\end{examplebox}
+
+\subsection{Mapeo bilineal}
+
+\begin{formulabox}
+\textbf{Mapeo bilineal:}
+\begin{equation}
+w = \frac{az + b}{cz + d}
+\label{eq:map_bilineal}
+\end{equation}
+\begin{equation}
+    \formula{w = \frac{a}{c} + \frac{bc - ad}{c} \frac{1}{cz + d}}
+\end{equation}
+
+Donde:
+\begin{itemize}
+    \item $a, b, c, d \in \mathbb{C}$
+    \item $ad - bc \neq 0$ (para evitar divisiones por cero)
+\end{itemize}
+\end{formulabox}
+
+\begin{conceptbox}
+\textbf{Ruta a seguir:}
+\begin{enumerate}
+    \item Mapeo lineal: $\rightarrow cz + d = z'$
+    \item Mapeo inverso: $z' \rightarrow \frac{1}{cz + d} = z''$
+    \item Mapeo lineal: $z'' \rightarrow \frac{a}{c} + \frac{bc - ad}{c} z'' = z'''$
+\end{enumerate}
+\end{conceptbox}
+
+\begin{examplebox}
+\textbf{Ejemplo:} Mapeo bilineal paso a paso
+
+Consideremos $w = \frac{2z + 1}{z - 1}$ con $z = 2 + j$
+
+Identificamos: $a = 2$, $b = 1$, $c = 1$, $d = -1$
+
+Verificación: $ad - bc = (2)(-1) - (1)(1) = -2 - 1 = -3 \neq 0$
+
+\textbf{Paso 1 - Mapeo lineal:} $z' = cz + d = z - 1$
+\begin{align*}
+z' = (2 + j) - 1 = 1 + j
+\end{align*}
+
+\textbf{Paso 2 - Mapeo inverso:} $z'' = \frac{1}{z'} = \frac{1}{1 + j}$
+\begin{align*}
+z'' &= \frac{1}{1 + j} \cdot \frac{1 - j}{1 - j} = \frac{1 - j}{1 + 1} = \frac{1 - j}{2} \\
+&= \frac{1}{2} - j\frac{1}{2}
+\end{align*}
+
+\textbf{Paso 3 - Mapeo lineal:} $w = \frac{a}{c} + \frac{bc - ad}{c} z''$
+\begin{align*}
+\frac{bc - ad}{c} &= \frac{(1)(1) - (2)(-1)}{1} = \frac{1 + 2}{1} = 3 \\
+\frac{a}{c} &= \frac{2}{1} = 2
+\end{align*}
+
+Por lo tanto: $w = 2 + 3 \cdot z'' = 2 + 3\left(\frac{1}{2} - j\frac{1}{2}\right) = 2 + \frac{3}{2} - j\frac{3}{2} = \frac{7}{2} - j\frac{3}{2}$
+
+\end{examplebox}
+
+\subsection{Mapeo exponencial}
+
+\begin{formulabox}
+\textbf{Mapeo exponencial:}
+\begin{equation}
+    \formula{w = e^{z}}
+\end{equation}
+\label{eq:map_exponencial}
+\end{formulabox}
+
+\begin{conceptbox}
+\textbf{Propiedades del Mapeo Exponencial:}
+\begin{itemize}
+    \item Periodicidad: $e^{z + 2\pi j} = e^{z}$
+    \item Mapea líneas verticales a círculos concéntricos
+    \item Mapea líneas horizontales a rayos que emanan del origen
+\end{itemize}
+\end{conceptbox}
+
+\begin{examplebox}
+\textbf{Ejemplo:} Mapeo exponencial de números complejos
+
+Consideremos $z = 1 + j\frac{\pi}{2}$ y calculemos $w = e^z$:
+
+\textbf{Usando la identidad de Euler:}
+\begin{align*}
+w &= e^z = e^{1 + j\frac{\pi}{2}} \\
+&= e^1 \cdot e^{j\frac{\pi}{2}} \\
+&= e \cdot \left(\cos\frac{\pi}{2} + j\sin\frac{\pi}{2}\right) \\
+&= e \cdot (0 + j \cdot 1) \\
+&= je
+\end{align*}
+
+\textbf{Verificación de propiedades:}
+\begin{itemize}
+    \item Magnitud: $|w| = |je| = e = e^{\text{Re}(z)} = e^1$ 
+    \item Fase: $\arg(w) = \frac{\pi}{2} = \text{Im}(z)$ 
+\end{itemize}
+
+\textbf{Verificación de periodicidad:} Para $z' = z + 2\pi j = 1 + j(\frac{\pi}{2} + 2\pi) = 1 + j\frac{5\pi}{2}$:
+\begin{align*}
+e^{z'} &= e^{1 + j\frac{5\pi}{2}} = e \cdot e^{j\frac{5\pi}{2}} \\
+&= e \cdot \left(\cos\frac{5\pi}{2} + j\sin\frac{5\pi}{2}\right) \\
+&= e \cdot (0 + j \cdot 1) = je = w
+\end{align*}
+
+Por lo tanto, $e^{z + 2\pi j} = e^z$ 
+\end{examplebox}
+
+\subsection{Mapeo Cuadratico}
+
+\begin{formulabox}
+\textbf{Mapeo cuadrático:}
+\begin{equation}
+    \formula{w = z^2 = (a + jb)^2 = a^2 - b^2 + j2ab}
+\end{equation}
+\end{formulabox}
+
+
+\section{Limites}
+
+\begin{formulabox}
+\textbf{Límite de una función compleja:}
+\begin{equation}
+    \formula{\lim_{z \to z_0} f(z) = Z}
+\end{equation}
+
+Donde:
+\begin{itemize}
+    \item $Z$ = Límite de la función en el punto $z_0$
+\end{itemize}
+\end{formulabox}
+
+\begin{conceptbox}
+
+
+
+\textbf{Para que el límite exista:}
+\begin{itemize}
+    \item El límite debe ser el mismo sin importar la dirección desde la cual $z$ se acerca a $z_0$
+    \item Si existen diferentes límites al acercarse desde diferentes direcciones, el límite no existe
+\end{itemize}
+\end{conceptbox}
+
+\subsection{Continuidad}
+
+\begin{conceptbox}
+    \textbf{Para que un función sea continua en $z_0$:}
+
+    \begin{itemize}
+        \item $f(z_0)$ está definida
+        \item $\lim_{z \to z_0} f(z)$ existe
+        \item $\lim_{z \to z_0} f(z) = f(z_0)$
+        \item $|f(z) - f(z_0)| < \epsilon$ para todo $\epsilon > 0$ cuando $|z - z_0| < \delta$
+        \item $\epsilon$: Margen de error aceptable(vecindad o entorno)
+        \item $\delta$: Distancia en el plano complejo alrededor de $z_0$
+    \end{itemize}
+\end{conceptbox}
+
+\section{Derivadas}
+
+\begin{formulabox}
+\textbf{Derivada de una función compleja:}
+\begin{equation}
+    \formula{f'(z) = \lim_{z \to z_0} \frac{f(z) - f(z_0)}{z - z_0} = \lim_{\Delta z \to 0} \frac{f(z + \Delta z) - f(z)}{\Delta z}}
+\end{equation}
+Donde:
+\begin{itemize}
+    \item $f'(z)$ = Derivada de la función en el punto $z$
+    \item $\Delta z$ = Incremento infinitesimal en $z$
+\end{itemize}
+\end{formulabox}
+
+\begin{formulabox}
+\textbf{Reglas de derivación:}
+\begin{eqnarray*}
+    \frac{d}{dz}c &=& 0 \quad (c \text{ es una constante}) \\
+    \frac{d}{dz}[z] &=& 1 \\
+    \frac{d}{dz}[f(z) + g(z)] &=& f'(z) + g'(z) \\
+    \frac{d}{dz}[f(z)g(z)] &=& f'(z)g(z) + f(z)g'(z) \\
+    \frac{d}{dz}\left[\frac{f(z)}{g(z)}\right] &=& \frac{f'(z)g(z) - f(z)g'(z)}{[g(z)]^2} \\
+    \frac{d}{dz}[cf(z)] &=& c f'(z) \quad (c \text{ es una constante}) \\
+    \frac{d}{dz}[z^n] &=& n z^{n-1} \quad (n \in \mathbb{Z}) \\
+    \frac{d}{dz}[e^{z}] &=& e^{z} \\
+    \frac{d}{dz}[\ln z] &=& \frac{1}{z} \quad (z \neq 0) \\
+    \frac{d}{dz}[f(g(z))] &=& f'(g(z))g'(z)
+\end{eqnarray*}
+
+\end{formulabox}
+
+\subsection{Ecuacion de Cauchy-Riemann}
+
+\begin{formulabox}
+\textbf{Ecuaciones de Cauchy-Riemann:}
+\begin{equation}
+    \frac{\partial u}{\partial x} = \frac{\partial v}{\partial y} \quad \text{y} \quad \frac{\partial u}{\partial y} = -\frac{\partial v}{\partial x}
+\end{equation}
+
+Donde:
+\begin{itemize}
+    \item $f(z) = u(x,y) + jv(x,y)$
+    \item $u(x,y)$ = Parte real de $f(z)$
+    \item $v(x,y)$ = Parte imaginaria de $f(z)$
+\end{itemize}
+\end{formulabox}
+
+
+\section{Funciones Analíticas y Armónicas}
+
+\subsection{Funciones Analíticas}
+
+Una función $f(z)$ es analítica en un dominio si es diferenciable en cada punto del dominio. Si $f(z)$ es analítica en todo el plano complejo, se dice que es completa y si deja de ser analítica en algún punto, se dice que tiene una singularidad en ese punto.
+
+\subsection{Funciones Armónicas}
+Una función $u(x,y)$ es armónica en un dominio si satisface la ecuación de Laplace:
+
+\begin{equation}
+    H_{xx}(x,y) + H_{yy}(x,y) = 0
+\end{equation}
+
+\section{Funciones Elementales}
+
+Las funciones elementales son aquellas que se pueden construir a partir de funciones más simples mediante operaciones algebraicas, composición y límites. Estas funciones son fundamentales en el análisis matemático y en la resolución de problemas.
+
+\subsection{Funcion Exponencial}
+
+\begin{formulabox}
+\textbf{Función Exponencial:}
+\begin{equation}
+    \formula{e^{z} = e^{x + jy} = e^x e^{jy} = e^{x}(\cos y + j \sin y)}
+\end{equation}
+\end{formulabox}
+
+\begin{conceptbox}
+\textbf{Propiedades de la función exponencial:}
+\begin{itemize}
+    \item $e^{z_1 + z_2} = e^{z_1} e^{z_2}$
+    \item $e^{0} = 1$
+    \item $e^{z + 2\pi j} = e^{z}$
+    \item La función es periódica con período $2\pi j$
+    \item $e^{z_1 - z_2} = \frac{e^{z_1}}{e^{z_2}}$
+    \item $\frac{d}{dz} e^{z} = e^{z}$
+\end{itemize}
+\end{conceptbox}
+
+\subsection{Funcion Logaritmo}
+
+\begin{formulabox}
+\textbf{Función Logaritmo:}
+Supon que se tiene $z = e^{w}$, entonces el logaritmo es la función inversa:
+
+\begin{eqnarray*}
+    w &=& u + jv = re^{j\theta} \\
+    z &=& \ln w = \ln r + j(\theta + 2k\pi) \quad k \in \mathbb{Z} \\
+\end{eqnarray*}
+Lo cual nos deja con infinitos valores para el logaritmo complejo, por lo que se define la rama principal como:
+
+\begin{equation}
+    \formula{w = \ln r + j\theta \quad -\pi < \theta \leq \pi}
+\end{equation}
+\end{formulabox}
+
+
+\subsection{Funciones Trigonométricas}
+
+\begin{formulabox}
+\textbf{Funciones Trigonométricas:}
+\begin{equation}
+    \formula{\sin z = \frac{e^{iz} - e^{-iz}}{2i}, \quad \cos z = \frac{e^{iz} + e^{-iz}}{2}}
+\end{equation}
+\textbf{Derivadas de las funciones trigonométricas:}
+\begin{equation}
+    \formula{\frac{d}{dz} \sin z = \cos z, \quad \frac{d}{dz} \cos z = -\sin z}
+\end{equation}
+\end{formulabox}
+
+\begin{formulabox}
+\textbf{Funciones Hiperbólicas:}
+\begin{equation}
+    \formula{\sinh z = \frac{e^{z} - e^{-z}}{2}, \quad \cosh z = \frac{e^{z} + e^{-z}}{2}}
+\end{equation}
+\textbf{Derivadas de las funciones hiperbólicas:}
+\begin{equation}
+    \formula{\frac{d}{dz} \sinh z = \cosh z, \quad \frac{d}{dz} \cosh z = \sinh z}
+\end{equation}
+\end{formulabox}
+
+\section{Integrales}
+
+\begin{formulabox}
+\textbf{Integral ddefinida:}
+\begin{equation}
+    w(t) = u(t) + jv(t)
+\end{equation}
+\begin{equation}
+    \formula{\int_{a}^{b} w(t) \, dt = \int_{a}^{b} u(t)\, dt + j\int_{a}^{b} v(t) \, dt}
+\end{equation}
+\end{formulabox}
+
+\subsection{Integral de contorno}
+
+\begin{formulabox}
+\textbf{Integral de contorno:}
+\begin{equation}
+    \formula{\int_{C} f(z) \, dz = \int_{a}^{b} f(z(t)) z'(t) \, dt}
+\end{equation}
+Donde:
+\begin{itemize}
+    \item $C$: Contorno en el plano complejo
+    \item $z(t)$: Parametrización del contorno
+    \item $a, b$: Límites de integración en el parámetro $t$
+\end{itemize}
+\end{formulabox}
+
+\begin{conceptbox}
+\textbf{Propiedades de la integral de contorno (Arcos de Jordan):}
+\begin{itemize}
+    \item El arco C es un arco simple o un arco de Jordan si no se cruza a sí mismo
+    \item Si $z(b) = z(a)$, el arco es cerrado simple o curva de Jordan
+\end{itemize}
+\end{conceptbox}
+
+\begin{formulabox}
+\textbf{Reglas de integración de contornos:}
+\begin{eqnarray*}
+    \int_{C} z_0 f(z) \, dz &=& z_0\int_{C} f(z) \, dz \\
+    \int_{C} [f(z) + g(z)] \, dz &=& \int_{C} f(z) \, dz + \int_{C} g(z) \, dz \\
+    \int_{-C} f(z) \, dz &=& \int_{-b}^{-a} f(z(-t))z'(-t) \, dz = -\int_{C} f(z) \, dz \\
+    \int_{C_1 + C_2} f(z) \, dz &=& \int_{C_1} f(z) \, dz + \int_{C_2} f(z) \, dz
+\end{eqnarray*}
+
+\end{formulabox}
+
+\subsubsection{Limites superiores para integrales de contorno}
+
+\begin{formulabox}
+\textbf{Límite superior para integrales de contorno:}
+\begin{equation}
+    \formula{\left| \int_{C} f(z) \, dz \right| \leq M L}
+\end{equation}
+\end{formulabox}
+
+\subsection{Teorema de Cauchy-Goursat}
+
+\begin{formulabox}
+\textbf{Teorema de Cauchy-Goursat:}
+Si $f(z)$ es analítica en y sobre una curva cerrada simple $C$, entonces:
+\begin{equation}
+    \formula{\int_{C} f(z) \, dz = 0}
+\end{equation}
+\end{formulabox}
+
+\subsection{Dominios Simplemente Conectados}
+Un dominio es simplemente conectado si cualquier curva cerrada dentro del dominio puede ser contraída a un punto sin salir del dominio. Lo que implica que no hay "agujeros" en el dominio. Donde si $f(z)$ es analítica en un dominio simplemente conectado, entonces la integral de contorno de $f(z)$ alrededor de cualquier curva cerrada en ese dominio es cero.
+
+\begin{formulabox}
+\textbf{Propiedades de los dominios simplemente conectados:}
+\begin{equation}
+    \formula{\int_{C} f(z) \, dz = 0}
+\end{equation}
+\begin{itemize}
+    \item No contienen agujeros
+    \item Cualquier curva cerrada puede ser deformada a un punto
+    \item La integral de contorno de funciones analíticas es cero
+\end{itemize}
+\end{formulabox}
+
+\subsection{Dominios Multiplemente Conectados}
+Un dominio es múltiplemente conectado si no es simplemente conectado, es decir, contiene uno o más "agujeros". En estos dominios, la integral de contorno de una función analítica alrededor de una curva cerrada que encierra uno o más agujeros puede no ser cero.
+
+\begin{formulabox}
+\textbf{Propiedades de los dominios múltiplemente conectados:}
+\begin{equation}
+    \formula{\int_{C_1} f(z) \, dz = \int_{C_2} f(z) \, dz}
+\end{equation}
+\begin{itemize}
+    \item Contienen uno o más agujeros
+    \item La función debe ser analítica en el region cerrado entre las curvas $C_1$ y $C_2$
+    \item $C_1$ y $C_2$ son curvas cerradas simples
+\end{itemize}
+\end{formulabox}
+
+\subsection{Teorema Integral de Cauchy}
+\begin{formulabox}
+\textbf{Teorema Integral de Cauchy:}
+Si $f(z)$ es analítica dentro y sobre una curva cerrada simple $C$, y $z_0$ es un punto dentro de $C$, entonces:
+\begin{equation}
+    \formula{f(z_0) = \frac{1}{2\pi j} \int_{C} \frac{f(z)}{z - z_0} \, dz}
+\end{equation}
+\end{formulabox}
+
+\subsubsection{Fórmulas Derivadas de Cauchy}
+\begin{formulabox}
+\textbf{Fórmulas Derivadas de Cauchy:}
+Si $f(z)$ es analítica dentro y sobre una curva cerrada simple $C$, y $z_0$ es un punto dentro de $C$, entonces la n-ésima derivada de $f(z)$ en $z_0$ está dada por:
+\begin{equation}
+    \formula{f^{(n)}(z_0) = \frac{n!}{2\pi j} \int_{C} \frac{f(z)}{(z - z_0)^{n+1}} \, dz}
+\end{equation}
+\end{formulabox}
+
+
+\section{Series}
+
+\subsection{Convergencia de secuencias y series}
+
+\begin{conceptbox}
+\textbf{Convergencia de Secuencia:}
+Una secuencia es una función cuyo dominio es el conjunto de los números naturales $\mathbb{N}$ y su codominio es un conjunto de números complejos $\mathbb{C}$. Se dice que una secuencia $\{z_n\}$ converge a un límite $Z$ si para todo $\epsilon > 0$, existe un número natural $N$ tal que para todo $n > N$, se cumple que $|z_n - Z| < \epsilon$. Si no existe tal $Z$, la secuencia diverge.
+\end{conceptbox}
+
+\begin{conceptbox}
+\textbf{Convergencia de Serie:}
+Una serie es la suma de los términos de una secuencia. Se dice que una serie $ \sum_{n=1}^{\infty} z_n$ converge a un límite $S$ si la secuencia de sus sumas parciales $S_N = \sum_{n=1}^{N} z_n$ converge a $S$. Si no existe tal $S$, la serie diverge.
+\end{conceptbox}
+
+\subsection{Series de Taylor y Maclaurin}
+
+\begin{formulabox}
+\textbf{Serie de Taylor:}
+Si $f(z)$ es analítica a lo largo de un disco centrado en $z_0$ con radio de convergencia $R$, entonces $f(z)$ puede ser representada por su serie de Taylor:
+\begin{equation}
+    \formula{f(z) = \sum_{n=0}^{\infty} \frac{f^{(n)}(z_0)}{n!} (z - z_0)^n}
+\end{equation}
+\end{formulabox}
+
+\begin{formulabox}
+\textbf{Serie de Maclaurin:}
+La serie de Maclaurin es un caso especial de la serie de Taylor centrada en $z_0 = 0$:
+\begin{equation}
+    \formula{f(z) = \sum_{n=0}^{\infty} \frac{f^{(n)}(0)}{n!} z^n}
+\end{equation}
+\end{formulabox}
+
+\section{Series de Laurent}
+
+\begin{formulabox}
+\textbf{Serie de Laurent:}
+Si $f(z)$ es analítica en una corona centrada en $z_0$ en un dominio anular $r_1 < |z - z_0| < r_2$, entonces $f(z)$ puede ser representada por su serie de Laurent:
+\begin{equation}
+    \formula{f(z) = \sum_{n= 0}^{\infty} a_n (z - z_0)^n + \sum_{n=1}^{\infty} \frac{b_n}{(z - z_0)^n}}
+\end{equation}
+Donde:
+\begin{equation*}
+    a_n = \frac{1}{2\pi j} \int_{C} \frac{f(z)}{(z - z_0)^{n+1}} \, dz
+\end{equation*}
+\begin{equation*}
+    b_n = \frac{1}{2\pi j} \int_{C} \frac{f(z)}{(z - z_0)^{-n+1}} \, dz
+\end{equation*}
+\end{formulabox}
+
+\subsection{Convergencia de serie de potencia}
+\begin{conceptbox}
+\textbf{Absolutamente convergentes:}
+Una serie de potencias $\sum_{n=0}^{\infty} a_n (z - z_0)^n$ es absolutamente convergente si $z = z_1$ y $z_1 \neq z_0$ implica que para cada $z$ tal que $|z - z_0| < R_1$ con $R_1 = |z_1 - z_0|$, la serie converge absolutamente.\\
+\textbf{Uniformemente convergente:}
+Una serie de potencias $\sum_{n=0}^{\infty} a_n (z - z_0)^n$ es uniformemente convergente si $|z - z_0| = R$ con $R < R_1$ implica que la serie converge uniformemente en el círculo $|z - z_0| \leq R_1$ donde $R_1 = |z_1 - z_0|$.\\
+\\
+Lo que nos lleva a la siguiente conclusión:
+
+\textbf{Conclusión:}
+Si una serie de potencias $\sum_{n=0}^{\infty} a_n (z - z_0)^n$ representa una función continua $S(z)$ en el círculo $|z - z_0| = R$.
+
+
+\end{conceptbox}
+
+\subsection{Integracion y derivacion de series de potencias}
+\begin{formulabox}
+\textbf{Integración y derivación de series de potencias:}
+Si una serie de potencias $\sum_{n=0}^{\infty} a_n (z - z_0)^n$ tiene un radio de convergencia $R > 0$, entonces dentro del círculo $|z - z_0| < R$:
+\begin{equation}
+    \frac{d}{dz} \left( \sum_{n=0}^{\infty} a_n (z - z_0)^n \right) = \sum_{n=1}^{\infty} n a_n (z - z_0)^{n-1}
+\end{equation}
+
+Ademas, si se tiene un contorno $C$ dentro del círculo de convergencia y un $g(z)$ continua en $C$, entonces:
+\begin{equation}
+    \int_{C} g(z)S(z)dz = \sum_{n=0}^{\infty} a_n \int_{C} g(z)(z - z_0)^n dz
+\end{equation}
+\end{formulabox}
+
+\section{Residuos}
+
+
+% ================================
+% APÉNDICES
+% ================================
+
+\newpage
+\appendix
+
+\section{Tabla de Fórmulas de Referencia Rápida}
+
+\begin{table}[H]
+\centering
+\caption{Fórmulas Esenciales}
+\begin{tabular}{@{}p{4cm}p{6cm}p{4cm}@{}}
+\toprule
+\textbf{Nombre} & \textbf{Fórmula} & \textbf{Unidades} \\
+\midrule
+Segunda Ley de Newton & $F = ma$ & N (Newtons) \\
+Energía-Masa & $E = mc^2$ & J (Joules) \\
+Ley de Ohm & $V = IR$ & V (Voltios) \\
+Potencia & $P = \frac{V^2}{R}$ & W (Watts) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\end{document}
